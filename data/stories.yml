@@ -1,0 +1,75 @@
+version: "3.1"
+
+stories:
+- story: general_story_extended
+  steps:
+  - intent: start_chat
+  - action: utter_start
+  - intent: ask_recipes_by_ingredient
+  - action: action_recipes_by_ingredient
+  - intent: ask_recipe_info
+  - action: action_ask_recipe_info
+  - intent: ask_diet
+  - action: action_ask_diet
+  - intent: ask_cuisine
+  - action: action_ask_cuisine
+  - intent: end_chat
+  - action: utter_end
+
+- story: capabilities_then_top_recipes
+  steps:
+  - intent: start_chat
+  - action: utter_start
+  - intent: ask_capabilities
+  - action: utter_capabilities
+  - intent: ask_top_recipes
+  - action: action_list_top_recipes
+  - intent: end_chat
+  - action: utter_end
+
+- story: recipes_by_cuisine_then_info
+  steps:
+  - intent: ask_recipes_by_cuisine
+  - action: action_recipes_by_cuisine
+  - intent: ask_recipe_info
+  - action: action_ask_recipe_info
+  - intent: end_chat
+  - action: utter_end
+
+- story: ingredient_then_cuisine
+  steps:
+  - intent: ask_recipes_by_ingredient
+  - action: action_recipes_by_ingredient
+  - intent: ask_cuisine
+  - action: action_ask_cuisine
+  - intent: ask_diet
+  - action: action_ask_diet
+
+- story: top_recipes_then_info
+  steps:
+  - intent: ask_top_recipes
+  - action: action_list_top_recipes
+  - intent: ask_recipe_info
+  - action: action_ask_recipe_info
+  - intent: end_chat
+  - action: utter_end
+
+- story: capabilities_and_out_of_scope
+  steps:
+  - intent: ask_capabilities
+  - action: utter_capabilities
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+  - intent: ask_recipes_by_cuisine
+  - action: action_recipes_by_cuisine
+
+- story: diet_then_info_then_end
+  steps:
+  - intent: ask_diet
+  - action: action_ask_diet
+  - intent: ask_recipe_info
+  - action: action_ask_recipe_info
+  - intent: ask_recipes_by_ingredient
+  - action: action_recipes_by_ingredient
+  - intent: end_chat
+  - action: utter_end
