@@ -1,0 +1,23 @@
+{
+  "0": "ask_capabilities",
+  "1": "ask_cuisine",
+  "2": "ask_diet",
+  "3": "ask_recipe_count",
+  "4": "ask_recipe_info",
+  "5": "ask_recipes",
+  "6": "ask_recipes_by_cuisine",
+  "7": "ask_recipes_by_ingredient",
+  "8": "ask_top_recipes",
+  "9": "end_chat",
+  "10": "out_of_scope",
+  "11": "provide_calories",
+  "12": "provide_course",
+  "13": "provide_cuisine",
+  "14": "provide_diet",
+  "15": "provide_minutes",
+  "16": "provide_nutrition_recommendation",
+  "17": "provide_protein",
+  "18": "provide_recipe_recommendation",
+  "19": "start_chat",
+  "20": "stop"
+}

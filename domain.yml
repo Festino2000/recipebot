@@ -1,7 +1,7 @@
-
 version: "3.1"
 
 intents:
+  - start
   - start_chat
   - end_chat
   - ask_capabilities
@@ -48,6 +48,13 @@ slots:
       - type: from_entity
         entity: recipe
 
+  # titoli dell'ultima lista mostrata: permette "the first one", "number 3"...
+  last_recipes:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: custom
+
   cuisine:
     type: text
     influence_conversation: false
@@ -70,7 +77,26 @@ slots:
         entity: form_course
         conditions:
           - active_loop: recipe_recommendation_form
+
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: recipe_recommendation_form
             requested_slot: form_course
@@ -80,9 +106,28 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: recipe_recommendation_form
             requested_slot: form_diet
+
       - type: from_entity
         entity: form_diet
         conditions:
@@ -93,9 +138,28 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: recipe_recommendation_form
             requested_slot: form_max_time
+
       - type: from_entity
         entity: form_minutes
         conditions:
@@ -106,9 +170,28 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: nutrition_form
             requested_slot: form_calories
+
       - type: from_entity
         entity: form_calories
         conditions:
@@ -122,7 +205,26 @@ slots:
         entity: form_protein
         conditions:
           - active_loop: nutrition_form
+
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: nutrition_form
             requested_slot: form_protein
@@ -132,11 +234,34 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: recipe_count_form
             requested_slot: form_cuisine
+
       - type: from_entity
         entity: form_cuisine
+        conditions:
+          - active_loop: recipe_count_form
+
+      - type: from_entity
+        entity: cuisine
         conditions:
           - active_loop: recipe_count_form
 
@@ -145,9 +270,28 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_text
+        not_intent:
+          - stop
+          - end_chat
+          - start_chat
+          - ask_capabilities
+          - ask_reason
+          - ask_mood
+          - out_of_scope
+          - ask_top_recipes
+          - ask_recipes
+          - ask_cuisine
+          - ask_diet
+          - ask_recipe_info
+          - ask_recipes_by_cuisine
+          - ask_recipes_by_ingredient
+          - provide_recipe_recommendation
+          - provide_nutrition_recommendation
+          - ask_recipe_count
         conditions:
           - active_loop: recipe_count_form
             requested_slot: form_time
+
       - type: from_entity
         entity: form_minutes
         conditions:
@@ -192,19 +336,19 @@ actions:
 responses:
 
   utter_start:
-    - text: "🎉 Welcome! I'm your personal recipe assistant 👨‍🍳. Here's what I can do for you:\n- 🍽 Personalized recommendations: I can help you find recipes based on course, diet, time and nutrition.\n- 📝 Recipe information: I can give you ingredients, calories, macros and the link to the full recipe.\n- 🌍 Recipes by cuisine or ingredient: I can list dishes from a specific cuisine or using what you have at home.\n- 💪 Top charts: I can show you the highest-protein recipes.\n\nI'm here to help you discover your next favorite dish. Let's start! 🍳✨"
+    - text: "🎉 Welcome! I'm your personal recipe assistant 👨‍🍳. Here's what I can do for you:\n- 🍽 Recommend recipes by course, diet, time and nutrition\n- 📝 Give you ingredients, calories, macros and the link to a recipe\n- 🌍 List dishes from a cuisine or with what you have at home\n- 💪 Show you the highest-protein recipes\n \nTry with 'recommend me a recipe' or 'what can I cook with chicken?' 🍳"
 
   utter_end:
-    - text: "Goodbye! Let me know if you need help again."
+    - text: "You're welcome, goodbye! 👋 Write to me whenever you need another recipe."
 
   utter_capabilities:
-    - text: "👨‍🍳 Hi! I'm your recipe assistant! Here's what I can do for you:\n\n🏆 1. Finding the highest-protein recipes\n📖 2. Provide information about specific recipes\n🌍 3. Tell you the cuisine of a recipe\n🛒 4. Finding recipes by ingredient\n🥗 5. Tell you about the diets of a recipe\n🎯 6. Give you personalized recipe recommendations based on course, diet and time\n📊 7. Count recipes by cuisine\n💪 8. Recommend recipes based on calories and protein\n\nFeel free to ask me about any of these topics! For example, you can say:\n- 'What are the best recipes?'\n- 'Which cuisine is Garlic Shrimp Linguine?'\n- 'Can you recommend me a recipe?'\n- 'What can I make with salmon?'"
+    - text: "👨‍🍳 Hi! I'm your recipe assistant! Here's what I can do for you:\n \n🏆 1. Finding the highest-protein recipes\n📖 2. Provide information about specific recipes\n🌍 3. Tell you the cuisine of a recipe\n🛒 4. Finding recipes by ingredient\n🥗 5. Tell you about the diets of a recipe\n🎯 6. Give you personalized recipe recommendations based on course, diet and time\n📊 7. Count recipes by cuisine\n💪 8. Recommend recipes based on calories and protein\n \nFeel free to ask me about any of these topics! For example, you can say:\n- 'What are the best recipes?'\n- 'Which cuisine is Garlic Shrimp Linguine?'\n- 'Can you recommend me a recipe?'\n- 'What can I make with salmon?'"
 
   utter_out_of_scope:
-    - text: "❌ I'm sorry, I can't help with that. Can I assist you with something else?"
+    - text: "❌ I'm sorry, I can only help with recipes and cooking. Try for example 'show me some recipes' or 'what can I make with salmon?'"
 
   utter_fallback:
-    - text: "❌ I'm sorry, your answer is not appropriate with the question"
+    - text: "🤔 Sorry, I didn't understand. You can try asking:\n- Show me some recipes\n- What can I cook with chicken?\n- Show me Italian recipes\n- Recommend a dinner under 30 minutes\n- Tell me about Garlic Shrimp Linguine\n- What can you do?"
 
   utter_form_stopped:
     - text: "🛑 Okay, I stopped the current search. Ask me something else whenever you want!"
@@ -222,25 +366,25 @@ responses:
     - text: "\n🍴 What course are you looking for?"
       buttons:
         - title: "🥞 Breakfast"
-          payload: '/provide_course{"form_course": "Breakfast"}'
+          payload: '/provide_course{{"form_course": "Breakfast"}}'
         - title: "🥐 Brunch"
-          payload: '/provide_course{"form_course": "Brunch"}'
+          payload: '/provide_course{{"form_course": "Brunch"}}'
         - title: "🥪 Lunch"
-          payload: '/provide_course{"form_course": "Lunch"}'
+          payload: '/provide_course{{"form_course": "Lunch"}}'
         - title: "🍝 Dinner"
-          payload: '/provide_course{"form_course": "Dinner"}'
+          payload: '/provide_course{{"form_course": "Dinner"}}'
         - title: "🥗 Starter"
-          payload: '/provide_course{"form_course": "Starter"}'
+          payload: '/provide_course{{"form_course": "Starter"}}'
         - title: "🍟 Side"
-          payload: '/provide_course{"form_course": "Side"}'
+          payload: '/provide_course{{"form_course": "Side"}}'
         - title: "🍿 Snack"
-          payload: '/provide_course{"form_course": "Snack"}'
+          payload: '/provide_course{{"form_course": "Snack"}}'
         - title: "🍰 Dessert"
-          payload: '/provide_course{"form_course": "Dessert"}'
+          payload: '/provide_course{{"form_course": "Dessert"}}'
         - title: "🍹 Drink"
-          payload: '/provide_course{"form_course": "Drink"}'
+          payload: '/provide_course{{"form_course": "Drink"}}'
         - title: "✨ Any"
-          payload: '/provide_course{"form_course": "Any"}'
+          payload: '/provide_course{{"form_course": "Any"}}'
 
   utter_ask_form_diet:
     - text: "🥗 Do you have dietary preferences? You can pick one or more (e.g. vegan, gluten-free, keto), or type 'any'."
@@ -249,21 +393,21 @@ responses:
     - text: "⏱ What's the maximum total time you can spend (in minutes)? Type a number like 30, or 'any'."
 
   utter_ask_form_calories:
-    - text: "🔥 What's the maximum number of calories per recipe? (e.g. 500)"
+    - text: "🔥 What's the maximum number of calories per recipe? (e.g. 500, or 'any')"
 
   utter_ask_form_protein:
-    - text: "💪 Much better! One more thing, please: what's the minimum amount of protein you want?"
+    - text: "💪 Got it! What's the minimum amount of protein you want?"
       buttons:
         - title: "10 g"
-          payload: '/provide_protein{"form_protein": "10"}'
+          payload: '/provide_protein{{"form_protein": "10"}}'
         - title: "20 g"
-          payload: '/provide_protein{"form_protein": "20"}'
+          payload: '/provide_protein{{"form_protein": "20"}}'
         - title: "30 g"
-          payload: '/provide_protein{"form_protein": "30"}'
+          payload: '/provide_protein{{"form_protein": "30"}}'
         - title: "40 g"
-          payload: '/provide_protein{"form_protein": "40"}'
+          payload: '/provide_protein{{"form_protein": "40"}}'
         - title: "50 g"
-          payload: '/provide_protein{"form_protein": "50"}'
+          payload: '/provide_protein{{"form_protein": "50"}}'
 
   utter_ask_form_cuisine:
     - text: "🌍 Which cuisine are you interested in? (e.g. Italian, Thai, Mexican)"
@@ -272,18 +416,17 @@ responses:
     - text: "⏱ Do you want to limit the total time? Enter the maximum minutes (e.g. 30), or type 'skip'."
 
   utter_ask_reason:
-    - text: "I'm asking because I want to understand your preferences better."
+    - text: "I'm asking so that I can pick the recipes that suit you best 😊"
 
   utter_ask_mood:
     - text: "I'm doing great, thanks for asking! How can I help you with recipes today?"
 
   utter_affirm:
-    - text: "Great! Let's continue."
+    - text: "Great! 😊 Tell me which recipe you want to know more about (e.g. 'the first one' or its name), or ask me for a new recommendation."
 
   utter_deny:
-    - text: "No problem. Let's try something else."
+    - text: "No problem! 😊 Whenever you want, ask me for other recipes, a cuisine or an ingredient."
 
 session_config:
   session_expiration_time: 60
   carry_over_slots_to_new_session: true
-

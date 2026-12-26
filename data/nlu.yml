@@ -4,12 +4,13 @@ nlu:
 - intent: start_chat
   examples: |
     - Hi!
-    - Hey, how are you?
+    - hi
+    - hello
+    - hey
     - Hello!
     - Good morning!
     - Good evening!
     - Hey there!
-    - Hi, how's it going?
     - Hello, is everything okay?
     - Hi, are you there?
     - Hi, I need some help.
@@ -47,24 +48,25 @@ nlu:
   examples: |
     - What can you do?
     - What are your capabilities?
-    - Help me understand what you can do
-    - What kind of help can you provide?
-    - What features do you have?
-    - What are you capable of?
-    - Show me what you can do
-    - Tell me about your functions
-    - What kind of tasks can you help with?
-    - What services do you offer?
-    - How can you assist me?
-    - What are your functionalities?
-    - What kind of information can you provide?
-    - List your capabilities
-    - What am I able to ask you?
-    - What type of questions can I ask?
-    - What are you able to do?
-    - Explain what you can do
-    - Give me an overview of your capabilities
-    - Show me your features
+    - What features does RecipeBot offer?
+    - What features does this recipe assistant provide?
+    - What recipe-related tasks can you help me with?
+    - What can I ask you about recipes?
+    - Which recipe assistant functions are available?
+    - Tell me about your recipe search features
+    - Can you show me the features for finding recipes?
+    - Give me an overview of the recipe functions
+    - Do you provide nutritional information about recipes?
+    - Can you help me find recipes using ingredients?
+    - What functionalities are available for recipe recommendations?
+    - Explain which recipe-related features are available
+    - Who are you?
+    - What are you?
+    - help
+    - help me
+    - How does this work?
+    - How can you help me?
+    - What can I ask you?
 
 - intent: out_of_scope
   examples: |
@@ -98,6 +100,13 @@ nlu:
     - What's the best smartphone to buy?
     - How do I learn to play guitar?
     - Write me a poem about the sea
+    - Can you explain black holes?
+    - Can you explain how an automobile engine works?
+    - Can you explain the causes of World War I?
+    - Could you explain the theory of relativity?
+    - What's the weather today?
+    - Tell me a joke
+    - How old are you?
 
 - intent: stop
   examples: |
@@ -113,6 +122,76 @@ nlu:
     - I don't want to continue
     - stop the form
     - quit
+    - stop it
+    - please stop
+    - cancel the search
+    - I changed my mind
+    - start over
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yep
+    - sure
+    - ok
+    - okay
+    - of course
+    - yes please
+    - sounds good
+    - great
+    - perfect
+    - right
+    - absolutely
+    - alright
+    - yes, I would
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - nah
+    - no thanks
+    - not really
+    - no, thank you
+    - I don't think so
+    - not now
+    - none of them
+    - I don't like them
+    - any
+    - skip
+    - no preference
+    - doesn't matter
+    - I don't care
+    - none
+    - whatever
+    - nothing
+
+- intent: ask_mood
+  examples: |
+    - How are you?
+    - how are you
+    - Hey, how are you?
+    - Hi, how's it going?
+    - How are you doing?
+    - How do you feel today?
+    - What's up?
+    - Are you ok?
+    - How is your day?
+    - are you doing well?
+
+- intent: ask_reason
+  examples: |
+    - why?
+    - why
+    - Why do you ask?
+    - Why are you asking me this?
+    - Why do you need to know that?
+    - What do you need it for?
+    - Why do you want to know?
+    - What's the reason for this question?
+    - Why is that important?
+    - why should I tell you?
 
 - intent: ask_top_recipes
   examples: |
@@ -175,6 +254,13 @@ nlu:
     - [nigerian green bean salad](recipe): which cuisine is it?
     - [Stuffed Lamb Tomatoes](recipe): which cuisine is it?
     - [Finnish Rutabaga Casserole](recipe): which cuisine is it?
+    - What cuisine is it?
+    - Where is it from?
+    - Which country does it come from?
+    - What cuisine is the first one?
+    - Where does this dish come from?
+    - Where is the second one from?
+    - what is its origin?
 
 - intent: ask_diet
   examples: |
@@ -218,6 +304,21 @@ nlu:
     - Does [No-Knead Pumpkin Focaccia](recipe) fit a keto diet?
     - Does [Gochujang Chicken and Green Beans](recipe) fit a keto diet?
     - Does [Tofu Scramble](recipe) fit a keto diet?
+    - Is it vegan?
+    - is it vegetarian?
+    - Is it gluten free?
+    - is it dairy-free?
+    - Is it nut free?
+    - Is this recipe keto?
+    - Is the first one vegan?
+    - is the second one gluten free?
+    - Is that suitable for vegetarians?
+    - Can vegans eat it?
+    - Does it contain gluten?
+    - Does it contain nuts?
+    - What diets is it suitable for?
+    - is it low carb?
+    - is this dish paleo?
 
 - intent: ask_recipe_info
   examples: |
@@ -261,59 +362,113 @@ nlu:
     - Please give me all the information on [Chocolate Mousse Cake](recipe).
     - Please give me all the information on [Hodge Podge](recipe).
     - Please give me all the information on [beef barley soup](recipe).
+    - Tell me about [Mexican Street Corn Nachos](recipe)
+    - Tell me about [homemade pita bread](recipe)
+    - Tell me about [Jam Jam Cookies](recipe)
+    - Tell me about [bang bang shrimp tacos](recipe)
+    - [Chicken Vindaloo](recipe) recipe
+    - [beef burritos](recipe) recipe
+    - [Lentil Bolognese](recipe) recipe
+    - [layered mango custard](recipe) recipe
+    - Tell me more about the first one
+    - the first one
+    - the second one
+    - Give me the third one
+    - I like the last one
+    - tell me more about number 2
+    - show me the fourth
+    - Tell me more about it
+    - tell me more
+    - What are the ingredients?
+    - How do I make it?
+    - How many calories does it have?
+    - How much protein does it have?
+    - How long does it take?
+    - Give me the link
+    - Show me the full recipe
+    - what do I need for it?
+    - I want to cook the second one
+    - more details please
 
 - intent: ask_recipes_by_cuisine
   examples: |
-    - What [czech](cuisine) recipes do you have?
-    - What [Mexican-American](cuisine) recipes do you have?
-    - What [jamaican](cuisine) recipes do you have?
-    - What [swiss](cuisine) recipes do you have?
-    - What [Vietnamese](cuisine) recipes do you have?
+    - What [greek](cuisine) recipes do you have?
+    - What [Dutch](cuisine) recipes do you have?
+    - What [Czech](cuisine) recipes do you have?
+    - What [Spanish](cuisine) recipes do you have?
+    - What [albanian](cuisine) recipes do you have?
     - Show me [Czech](cuisine) recipes.
-    - Show me [middle eastern](cuisine) recipes.
-    - Show me [mexican-american](cuisine) recipes.
-    - Show me [American](cuisine) recipes.
-    - Show me [Vietnamese](cuisine) recipes.
-    - Which dishes belong to [Spanish](cuisine) cuisine?
-    - Which dishes belong to [Albanian](cuisine) cuisine?
-    - Which dishes belong to [French](cuisine) cuisine?
-    - Which dishes belong to [Middle Eastern](cuisine) cuisine?
-    - Which dishes belong to [Czech](cuisine) cuisine?
-    - List the recipes from [Serbian](cuisine) cuisine.
-    - List the recipes from [french](cuisine) cuisine.
-    - List the recipes from [mexican-american](cuisine) cuisine.
-    - List the recipes from [Colombian](cuisine) cuisine.
-    - List the recipes from [spanish](cuisine) cuisine.
-    - I want to cook something [indian](cuisine).
-    - I want to cook something [korean](cuisine).
-    - I want to cook something [British](cuisine).
-    - I want to cook something [Spanish](cuisine).
+    - Show me [colombian](cuisine) recipes.
+    - Show me [Serbian](cuisine) recipes.
+    - Show me [French](cuisine) recipes.
+    - Show me [Mexican-American](cuisine) recipes.
+    - Which dishes belong to [greek](cuisine) cuisine?
+    - Which dishes belong to [British](cuisine) cuisine?
+    - Which dishes belong to [Georgian](cuisine) cuisine?
+    - Which dishes belong to [Indian](cuisine) cuisine?
+    - Which dishes belong to [korean](cuisine) cuisine?
+    - List the recipes from [albanian](cuisine) cuisine.
+    - List the recipes from [caribbean](cuisine) cuisine.
+    - List the recipes from [Georgian](cuisine) cuisine.
+    - List the recipes from [Thai](cuisine) cuisine.
+    - List the recipes from [chinese](cuisine) cuisine.
+    - I want to cook something [colombian](cuisine).
+    - I want to cook something [Jamaican](cuisine).
+    - I want to cook something [Mexican](cuisine).
     - I want to cook something [Georgian](cuisine).
+    - I want to cook something [Canadian](cuisine).
     - What are the recipes of [thai](cuisine) food?
-    - What are the recipes of [Chinese](cuisine) food?
-    - What are the recipes of [French](cuisine) food?
-    - What are the recipes of [Colombian](cuisine) food?
-    - What are the recipes of [Middle Eastern](cuisine) food?
-    - Do you have any [Canadian](cuisine) dishes?
-    - Do you have any [Indian](cuisine) dishes?
-    - Do you have any [Mexican](cuisine) dishes?
-    - Do you have any [Albanian](cuisine) dishes?
-    - Do you have any [korean](cuisine) dishes?
-    - Tell me the [Thai](cuisine) recipes.
-    - Tell me the [american](cuisine) recipes.
-    - Tell me the [greek](cuisine) recipes.
-    - Tell me the [Mexican-American](cuisine) recipes.
-    - Tell me the [Middle Eastern](cuisine) recipes.
-    - Which recipes are [British](cuisine)?
-    - Which recipes are [italian](cuisine)?
+    - What are the recipes of [Greek](cuisine) food?
+    - What are the recipes of [British](cuisine) food?
+    - What are the recipes of [Cambodian](cuisine) food?
+    - What are the recipes of [American](cuisine) food?
+    - Do you have any [Japanese](cuisine) dishes?
+    - Do you have any [Czech](cuisine) dishes?
+    - Do you have any [british](cuisine) dishes?
+    - Do you have any [italian](cuisine) dishes?
+    - Do you have any [serbian](cuisine) dishes?
+    - Tell me the [Vietnamese](cuisine) recipes.
+    - Tell me the [Mexican](cuisine) recipes.
+    - Tell me the [French](cuisine) recipes.
+    - Tell me the [chinese](cuisine) recipes.
+    - Tell me the [canadian](cuisine) recipes.
     - Which recipes are [serbian](cuisine)?
-    - Which recipes are [swiss](cuisine)?
-    - Which recipes are [Indian](cuisine)?
-    - [French](cuisine) recipes, please.
-    - [Vietnamese](cuisine) recipes, please.
-    - [Chinese](cuisine) recipes, please.
-    - [Canadian](cuisine) recipes, please.
-    - [Korean](cuisine) recipes, please.
+    - Which recipes are [czech](cuisine)?
+    - Which recipes are [Romanian](cuisine)?
+    - Which recipes are [jamaican](cuisine)?
+    - Which recipes are [Albanian](cuisine)?
+    - [french](cuisine) recipes, please.
+    - [American](cuisine) recipes, please.
+    - [caribbean](cuisine) recipes, please.
+    - [british](cuisine) recipes, please.
+    - [swiss](cuisine) recipes, please.
+    - What about [American](cuisine)?
+    - What about [Greek](cuisine)?
+    - What about [mexican-american](cuisine)?
+    - What about [Korean](cuisine)?
+    - What about [Serbian](cuisine)?
+    - Find [mexican](cuisine) recipes
+    - Find [french](cuisine) recipes
+    - Find [Italian-American](cuisine) recipes
+    - Find [spanish](cuisine) recipes
+    - Find [Serbian](cuisine) recipes
+    - [Mexican](cuisine) food
+    - [french](cuisine) food
+    - [thai](cuisine) food
+    - [Swiss](cuisine) food
+    - [American](cuisine) food
+    - and [czech](cuisine)?
+    - and [Jamaican](cuisine)?
+    - and [Indian](cuisine)?
+    - and [Serbian](cuisine)?
+    - and [Middle Eastern](cuisine)?
+    - A quick [Polish](cuisine) dinner
+    - A quick [czech](cuisine) dinner
+    - A quick [Japanese](cuisine) dinner
+    - A quick [Albanian](cuisine) dinner
+    - A quick [Spanish](cuisine) dinner
+    - Do you have recipes from [Italy](cuisine)?
+    - Dishes from [Japan](cuisine)
 
 - intent: ask_recipes
   examples: |
@@ -323,1373 +478,317 @@ nlu:
     - What can I cook today?
     - I want to discover new recipes
     - Suggest some dishes
+    - Show me more recipes
+    - show me other recipes
+    - Give me something else
+    - more recipes please
+    - surprise me
+    - I'm hungry
     - Do you have any recipes to show me?
     - I'm looking for something to eat
     - Can you show me some random recipes?
-    - What should I cook tonight?
 
 - intent: ask_recipes_by_ingredient
   examples: |
-    - Which recipes contain [chicken](ingredient)?
-    - Show me dishes with [chicken](ingredient).
-    - I have [chicken](ingredient) at home, what can I cook?
-    - What can I make with [chicken](ingredient)?
-    - Can you list the recipes with [chicken](ingredient)?
-    - Recipes using [chicken](ingredient), please.
     - In which recipes do I find [chicken](ingredient)?
-    - What dishes include [chicken](ingredient)?
-    - I'd like to cook something with [chicken](ingredient).
-    - Find me recipes featuring [chicken](ingredient).
+    - Recipes using [chicken](ingredient), please.
     - Which recipes contain [salmon](ingredient)?
     - Show me dishes with [salmon](ingredient).
-    - I have [salmon](ingredient) at home, what can I cook?
-    - What can I make with [salmon](ingredient)?
-    - Can you list the recipes with [salmon](ingredient)?
-    - Recipes using [salmon](ingredient), please.
-    - In which recipes do I find [salmon](ingredient)?
-    - What dishes include [salmon](ingredient)?
-    - I'd like to cook something with [salmon](ingredient).
-    - Find me recipes featuring [salmon](ingredient).
-    - Which recipes contain [shrimp](ingredient)?
-    - Show me dishes with [shrimp](ingredient).
-    - I have [shrimp](ingredient) at home, what can I cook?
-    - What can I make with [shrimp](ingredient)?
-    - Can you list the recipes with [shrimp](ingredient)?
-    - Recipes using [shrimp](ingredient), please.
     - In which recipes do I find [shrimp](ingredient)?
-    - What dishes include [shrimp](ingredient)?
-    - I'd like to cook something with [shrimp](ingredient).
-    - Find me recipes featuring [shrimp](ingredient).
-    - Which recipes contain [prawns](ingredient)?
-    - Show me dishes with [prawns](ingredient).
-    - I have [prawns](ingredient) at home, what can I cook?
-    - What can I make with [prawns](ingredient)?
-    - Can you list the recipes with [prawns](ingredient)?
-    - Recipes using [prawns](ingredient), please.
+    - I have [shrimp](ingredient) at home, what can I cook?
     - In which recipes do I find [prawns](ingredient)?
-    - What dishes include [prawns](ingredient)?
     - I'd like to cook something with [prawns](ingredient).
-    - Find me recipes featuring [prawns](ingredient).
-    - Which recipes contain [beef](ingredient)?
-    - Show me dishes with [beef](ingredient).
-    - I have [beef](ingredient) at home, what can I cook?
     - What can I make with [beef](ingredient)?
     - Can you list the recipes with [beef](ingredient)?
-    - Recipes using [beef](ingredient), please.
-    - In which recipes do I find [beef](ingredient)?
-    - What dishes include [beef](ingredient)?
-    - I'd like to cook something with [beef](ingredient).
-    - Find me recipes featuring [beef](ingredient).
-    - Which recipes contain [ground beef](ingredient)?
-    - Show me dishes with [ground beef](ingredient).
-    - I have [ground beef](ingredient) at home, what can I cook?
-    - What can I make with [ground beef](ingredient)?
     - Can you list the recipes with [ground beef](ingredient)?
-    - Recipes using [ground beef](ingredient), please.
-    - In which recipes do I find [ground beef](ingredient)?
     - What dishes include [ground beef](ingredient)?
-    - I'd like to cook something with [ground beef](ingredient).
-    - Find me recipes featuring [ground beef](ingredient).
-    - Which recipes contain [pork](ingredient)?
-    - Show me dishes with [pork](ingredient).
-    - I have [pork](ingredient) at home, what can I cook?
-    - What can I make with [pork](ingredient)?
-    - Can you list the recipes with [pork](ingredient)?
     - Recipes using [pork](ingredient), please.
-    - In which recipes do I find [pork](ingredient)?
-    - What dishes include [pork](ingredient)?
     - I'd like to cook something with [pork](ingredient).
-    - Find me recipes featuring [pork](ingredient).
-    - Which recipes contain [ground pork](ingredient)?
-    - Show me dishes with [ground pork](ingredient).
-    - I have [ground pork](ingredient) at home, what can I cook?
-    - What can I make with [ground pork](ingredient)?
     - Can you list the recipes with [ground pork](ingredient)?
-    - Recipes using [ground pork](ingredient), please.
-    - In which recipes do I find [ground pork](ingredient)?
-    - What dishes include [ground pork](ingredient)?
-    - I'd like to cook something with [ground pork](ingredient).
-    - Find me recipes featuring [ground pork](ingredient).
-    - Which recipes contain [lamb](ingredient)?
-    - Show me dishes with [lamb](ingredient).
-    - I have [lamb](ingredient) at home, what can I cook?
-    - What can I make with [lamb](ingredient)?
-    - Can you list the recipes with [lamb](ingredient)?
-    - Recipes using [lamb](ingredient), please.
+    - What can I make with [ground pork](ingredient)?
     - In which recipes do I find [lamb](ingredient)?
-    - What dishes include [lamb](ingredient)?
-    - I'd like to cook something with [lamb](ingredient).
-    - Find me recipes featuring [lamb](ingredient).
-    - Which recipes contain [turkey](ingredient)?
-    - Show me dishes with [turkey](ingredient).
-    - I have [turkey](ingredient) at home, what can I cook?
+    - Show me dishes with [lamb](ingredient).
     - What can I make with [turkey](ingredient)?
-    - Can you list the recipes with [turkey](ingredient)?
-    - Recipes using [turkey](ingredient), please.
-    - In which recipes do I find [turkey](ingredient)?
-    - What dishes include [turkey](ingredient)?
-    - I'd like to cook something with [turkey](ingredient).
     - Find me recipes featuring [turkey](ingredient).
-    - Which recipes contain [cod](ingredient)?
-    - Show me dishes with [cod](ingredient).
-    - I have [cod](ingredient) at home, what can I cook?
-    - What can I make with [cod](ingredient)?
     - Can you list the recipes with [cod](ingredient)?
-    - Recipes using [cod](ingredient), please.
-    - In which recipes do I find [cod](ingredient)?
-    - What dishes include [cod](ingredient)?
-    - I'd like to cook something with [cod](ingredient).
-    - Find me recipes featuring [cod](ingredient).
-    - Which recipes contain [tuna](ingredient)?
-    - Show me dishes with [tuna](ingredient).
-    - I have [tuna](ingredient) at home, what can I cook?
-    - What can I make with [tuna](ingredient)?
-    - Can you list the recipes with [tuna](ingredient)?
-    - Recipes using [tuna](ingredient), please.
+    - Show me dishes with [cod](ingredient).
     - In which recipes do I find [tuna](ingredient)?
-    - What dishes include [tuna](ingredient)?
-    - I'd like to cook something with [tuna](ingredient).
-    - Find me recipes featuring [tuna](ingredient).
-    - Which recipes contain [egg](ingredient)?
+    - Which recipes contain [tuna](ingredient)?
     - Show me dishes with [egg](ingredient).
-    - I have [egg](ingredient) at home, what can I cook?
-    - What can I make with [egg](ingredient)?
-    - Can you list the recipes with [egg](ingredient)?
-    - Recipes using [egg](ingredient), please.
-    - In which recipes do I find [egg](ingredient)?
-    - What dishes include [egg](ingredient)?
     - I'd like to cook something with [egg](ingredient).
-    - Find me recipes featuring [egg](ingredient).
-    - Which recipes contain [eggs](ingredient)?
-    - Show me dishes with [eggs](ingredient).
-    - I have [eggs](ingredient) at home, what can I cook?
-    - What can I make with [eggs](ingredient)?
-    - Can you list the recipes with [eggs](ingredient)?
-    - Recipes using [eggs](ingredient), please.
-    - In which recipes do I find [eggs](ingredient)?
-    - What dishes include [eggs](ingredient)?
-    - I'd like to cook something with [eggs](ingredient).
     - Find me recipes featuring [eggs](ingredient).
-    - Which recipes contain [tofu](ingredient)?
-    - Show me dishes with [tofu](ingredient).
-    - I have [tofu](ingredient) at home, what can I cook?
-    - What can I make with [tofu](ingredient)?
-    - Can you list the recipes with [tofu](ingredient)?
-    - Recipes using [tofu](ingredient), please.
-    - In which recipes do I find [tofu](ingredient)?
+    - In which recipes do I find [eggs](ingredient)?
     - What dishes include [tofu](ingredient)?
-    - I'd like to cook something with [tofu](ingredient).
-    - Find me recipes featuring [tofu](ingredient).
-    - Which recipes contain [chickpeas](ingredient)?
-    - Show me dishes with [chickpeas](ingredient).
+    - I have [tofu](ingredient) at home, what can I cook?
     - I have [chickpeas](ingredient) at home, what can I cook?
-    - What can I make with [chickpeas](ingredient)?
-    - Can you list the recipes with [chickpeas](ingredient)?
-    - Recipes using [chickpeas](ingredient), please.
-    - In which recipes do I find [chickpeas](ingredient)?
-    - What dishes include [chickpeas](ingredient)?
-    - I'd like to cook something with [chickpeas](ingredient).
-    - Find me recipes featuring [chickpeas](ingredient).
-    - Which recipes contain [lentils](ingredient)?
-    - Show me dishes with [lentils](ingredient).
-    - I have [lentils](ingredient) at home, what can I cook?
-    - What can I make with [lentils](ingredient)?
-    - Can you list the recipes with [lentils](ingredient)?
-    - Recipes using [lentils](ingredient), please.
-    - In which recipes do I find [lentils](ingredient)?
-    - What dishes include [lentils](ingredient)?
+    - Which recipes contain [chickpeas](ingredient)?
     - I'd like to cook something with [lentils](ingredient).
-    - Find me recipes featuring [lentils](ingredient).
-    - Which recipes contain [beans](ingredient)?
-    - Show me dishes with [beans](ingredient).
+    - In which recipes do I find [lentils](ingredient)?
     - I have [beans](ingredient) at home, what can I cook?
-    - What can I make with [beans](ingredient)?
-    - Can you list the recipes with [beans](ingredient)?
-    - Recipes using [beans](ingredient), please.
-    - In which recipes do I find [beans](ingredient)?
-    - What dishes include [beans](ingredient)?
     - I'd like to cook something with [beans](ingredient).
-    - Find me recipes featuring [beans](ingredient).
     - Which recipes contain [black beans](ingredient)?
-    - Show me dishes with [black beans](ingredient).
-    - I have [black beans](ingredient) at home, what can I cook?
     - What can I make with [black beans](ingredient)?
-    - Can you list the recipes with [black beans](ingredient)?
-    - Recipes using [black beans](ingredient), please.
-    - In which recipes do I find [black beans](ingredient)?
-    - What dishes include [black beans](ingredient)?
-    - I'd like to cook something with [black beans](ingredient).
-    - Find me recipes featuring [black beans](ingredient).
-    - Which recipes contain [kidney beans](ingredient)?
-    - Show me dishes with [kidney beans](ingredient).
-    - I have [kidney beans](ingredient) at home, what can I cook?
-    - What can I make with [kidney beans](ingredient)?
-    - Can you list the recipes with [kidney beans](ingredient)?
     - Recipes using [kidney beans](ingredient), please.
-    - In which recipes do I find [kidney beans](ingredient)?
-    - What dishes include [kidney beans](ingredient)?
-    - I'd like to cook something with [kidney beans](ingredient).
-    - Find me recipes featuring [kidney beans](ingredient).
+    - Show me dishes with [kidney beans](ingredient).
     - Which recipes contain [green beans](ingredient)?
-    - Show me dishes with [green beans](ingredient).
-    - I have [green beans](ingredient) at home, what can I cook?
-    - What can I make with [green beans](ingredient)?
-    - Can you list the recipes with [green beans](ingredient)?
-    - Recipes using [green beans](ingredient), please.
-    - In which recipes do I find [green beans](ingredient)?
-    - What dishes include [green beans](ingredient)?
-    - I'd like to cook something with [green beans](ingredient).
     - Find me recipes featuring [green beans](ingredient).
-    - Which recipes contain [peas](ingredient)?
-    - Show me dishes with [peas](ingredient).
-    - I have [peas](ingredient) at home, what can I cook?
-    - What can I make with [peas](ingredient)?
-    - Can you list the recipes with [peas](ingredient)?
-    - Recipes using [peas](ingredient), please.
-    - In which recipes do I find [peas](ingredient)?
     - What dishes include [peas](ingredient)?
-    - I'd like to cook something with [peas](ingredient).
-    - Find me recipes featuring [peas](ingredient).
-    - Which recipes contain [rice](ingredient)?
-    - Show me dishes with [rice](ingredient).
-    - I have [rice](ingredient) at home, what can I cook?
-    - What can I make with [rice](ingredient)?
-    - Can you list the recipes with [rice](ingredient)?
-    - Recipes using [rice](ingredient), please.
-    - In which recipes do I find [rice](ingredient)?
-    - What dishes include [rice](ingredient)?
+    - Can you list the recipes with [peas](ingredient)?
     - I'd like to cook something with [rice](ingredient).
     - Find me recipes featuring [rice](ingredient).
-    - Which recipes contain [potato](ingredient)?
-    - Show me dishes with [potato](ingredient).
-    - I have [potato](ingredient) at home, what can I cook?
-    - What can I make with [potato](ingredient)?
-    - Can you list the recipes with [potato](ingredient)?
-    - Recipes using [potato](ingredient), please.
-    - In which recipes do I find [potato](ingredient)?
     - What dishes include [potato](ingredient)?
-    - I'd like to cook something with [potato](ingredient).
-    - Find me recipes featuring [potato](ingredient).
-    - Which recipes contain [potatoes](ingredient)?
-    - Show me dishes with [potatoes](ingredient).
-    - I have [potatoes](ingredient) at home, what can I cook?
+    - Can you list the recipes with [potato](ingredient)?
     - What can I make with [potatoes](ingredient)?
-    - Can you list the recipes with [potatoes](ingredient)?
-    - Recipes using [potatoes](ingredient), please.
-    - In which recipes do I find [potatoes](ingredient)?
-    - What dishes include [potatoes](ingredient)?
-    - I'd like to cook something with [potatoes](ingredient).
     - Find me recipes featuring [potatoes](ingredient).
-    - Which recipes contain [sweet potato](ingredient)?
-    - Show me dishes with [sweet potato](ingredient).
-    - I have [sweet potato](ingredient) at home, what can I cook?
-    - What can I make with [sweet potato](ingredient)?
-    - Can you list the recipes with [sweet potato](ingredient)?
-    - Recipes using [sweet potato](ingredient), please.
-    - In which recipes do I find [sweet potato](ingredient)?
     - What dishes include [sweet potato](ingredient)?
-    - I'd like to cook something with [sweet potato](ingredient).
     - Find me recipes featuring [sweet potato](ingredient).
-    - Which recipes contain [pasta](ingredient)?
-    - Show me dishes with [pasta](ingredient).
-    - I have [pasta](ingredient) at home, what can I cook?
-    - What can I make with [pasta](ingredient)?
     - Can you list the recipes with [pasta](ingredient)?
-    - Recipes using [pasta](ingredient), please.
-    - In which recipes do I find [pasta](ingredient)?
-    - What dishes include [pasta](ingredient)?
-    - I'd like to cook something with [pasta](ingredient).
-    - Find me recipes featuring [pasta](ingredient).
-    - Which recipes contain [linguine](ingredient)?
+    - Which recipes contain [pasta](ingredient)?
     - Show me dishes with [linguine](ingredient).
     - I have [linguine](ingredient) at home, what can I cook?
-    - What can I make with [linguine](ingredient)?
-    - Can you list the recipes with [linguine](ingredient)?
-    - Recipes using [linguine](ingredient), please.
-    - In which recipes do I find [linguine](ingredient)?
-    - What dishes include [linguine](ingredient)?
-    - I'd like to cook something with [linguine](ingredient).
-    - Find me recipes featuring [linguine](ingredient).
-    - Which recipes contain [bread](ingredient)?
-    - Show me dishes with [bread](ingredient).
-    - I have [bread](ingredient) at home, what can I cook?
-    - What can I make with [bread](ingredient)?
     - Can you list the recipes with [bread](ingredient)?
-    - Recipes using [bread](ingredient), please.
-    - In which recipes do I find [bread](ingredient)?
-    - What dishes include [bread](ingredient)?
-    - I'd like to cook something with [bread](ingredient).
-    - Find me recipes featuring [bread](ingredient).
-    - Which recipes contain [breadcrumbs](ingredient)?
-    - Show me dishes with [breadcrumbs](ingredient).
-    - I have [breadcrumbs](ingredient) at home, what can I cook?
-    - What can I make with [breadcrumbs](ingredient)?
+    - I have [bread](ingredient) at home, what can I cook?
     - Can you list the recipes with [breadcrumbs](ingredient)?
-    - Recipes using [breadcrumbs](ingredient), please.
-    - In which recipes do I find [breadcrumbs](ingredient)?
-    - What dishes include [breadcrumbs](ingredient)?
-    - I'd like to cook something with [breadcrumbs](ingredient).
-    - Find me recipes featuring [breadcrumbs](ingredient).
-    - Which recipes contain [panko](ingredient)?
-    - Show me dishes with [panko](ingredient).
-    - I have [panko](ingredient) at home, what can I cook?
-    - What can I make with [panko](ingredient)?
+    - Show me dishes with [breadcrumbs](ingredient).
     - Can you list the recipes with [panko](ingredient)?
-    - Recipes using [panko](ingredient), please.
-    - In which recipes do I find [panko](ingredient)?
-    - What dishes include [panko](ingredient)?
     - I'd like to cook something with [panko](ingredient).
-    - Find me recipes featuring [panko](ingredient).
-    - Which recipes contain [tortillas](ingredient)?
     - Show me dishes with [tortillas](ingredient).
-    - I have [tortillas](ingredient) at home, what can I cook?
-    - What can I make with [tortillas](ingredient)?
-    - Can you list the recipes with [tortillas](ingredient)?
-    - Recipes using [tortillas](ingredient), please.
-    - In which recipes do I find [tortillas](ingredient)?
-    - What dishes include [tortillas](ingredient)?
     - I'd like to cook something with [tortillas](ingredient).
-    - Find me recipes featuring [tortillas](ingredient).
-    - Which recipes contain [flour](ingredient)?
-    - Show me dishes with [flour](ingredient).
-    - I have [flour](ingredient) at home, what can I cook?
-    - What can I make with [flour](ingredient)?
-    - Can you list the recipes with [flour](ingredient)?
-    - Recipes using [flour](ingredient), please.
-    - In which recipes do I find [flour](ingredient)?
     - What dishes include [flour](ingredient)?
-    - I'd like to cook something with [flour](ingredient).
-    - Find me recipes featuring [flour](ingredient).
-    - Which recipes contain [cornmeal](ingredient)?
-    - Show me dishes with [cornmeal](ingredient).
-    - I have [cornmeal](ingredient) at home, what can I cook?
-    - What can I make with [cornmeal](ingredient)?
-    - Can you list the recipes with [cornmeal](ingredient)?
-    - Recipes using [cornmeal](ingredient), please.
-    - In which recipes do I find [cornmeal](ingredient)?
-    - What dishes include [cornmeal](ingredient)?
+    - Which recipes contain [flour](ingredient)?
     - I'd like to cook something with [cornmeal](ingredient).
-    - Find me recipes featuring [cornmeal](ingredient).
-    - Which recipes contain [quinoa](ingredient)?
-    - Show me dishes with [quinoa](ingredient).
-    - I have [quinoa](ingredient) at home, what can I cook?
+    - What dishes include [cornmeal](ingredient)?
     - What can I make with [quinoa](ingredient)?
-    - Can you list the recipes with [quinoa](ingredient)?
-    - Recipes using [quinoa](ingredient), please.
-    - In which recipes do I find [quinoa](ingredient)?
-    - What dishes include [quinoa](ingredient)?
-    - I'd like to cook something with [quinoa](ingredient).
-    - Find me recipes featuring [quinoa](ingredient).
-    - Which recipes contain [couscous](ingredient)?
-    - Show me dishes with [couscous](ingredient).
-    - I have [couscous](ingredient) at home, what can I cook?
-    - What can I make with [couscous](ingredient)?
-    - Can you list the recipes with [couscous](ingredient)?
-    - Recipes using [couscous](ingredient), please.
-    - In which recipes do I find [couscous](ingredient)?
-    - What dishes include [couscous](ingredient)?
+    - Show me dishes with [quinoa](ingredient).
     - I'd like to cook something with [couscous](ingredient).
-    - Find me recipes featuring [couscous](ingredient).
-    - Which recipes contain [barley](ingredient)?
-    - Show me dishes with [barley](ingredient).
-    - I have [barley](ingredient) at home, what can I cook?
-    - What can I make with [barley](ingredient)?
-    - Can you list the recipes with [barley](ingredient)?
-    - Recipes using [barley](ingredient), please.
-    - In which recipes do I find [barley](ingredient)?
-    - What dishes include [barley](ingredient)?
+    - Can you list the recipes with [couscous](ingredient)?
     - I'd like to cook something with [barley](ingredient).
-    - Find me recipes featuring [barley](ingredient).
-    - Which recipes contain [tomato](ingredient)?
-    - Show me dishes with [tomato](ingredient).
-    - I have [tomato](ingredient) at home, what can I cook?
+    - Can you list the recipes with [barley](ingredient)?
     - What can I make with [tomato](ingredient)?
-    - Can you list the recipes with [tomato](ingredient)?
-    - Recipes using [tomato](ingredient), please.
-    - In which recipes do I find [tomato](ingredient)?
     - What dishes include [tomato](ingredient)?
-    - I'd like to cook something with [tomato](ingredient).
-    - Find me recipes featuring [tomato](ingredient).
     - Which recipes contain [tomatoes](ingredient)?
-    - Show me dishes with [tomatoes](ingredient).
     - I have [tomatoes](ingredient) at home, what can I cook?
-    - What can I make with [tomatoes](ingredient)?
-    - Can you list the recipes with [tomatoes](ingredient)?
-    - Recipes using [tomatoes](ingredient), please.
-    - In which recipes do I find [tomatoes](ingredient)?
-    - What dishes include [tomatoes](ingredient)?
-    - I'd like to cook something with [tomatoes](ingredient).
-    - Find me recipes featuring [tomatoes](ingredient).
-    - Which recipes contain [onion](ingredient)?
-    - Show me dishes with [onion](ingredient).
-    - I have [onion](ingredient) at home, what can I cook?
-    - What can I make with [onion](ingredient)?
-    - Can you list the recipes with [onion](ingredient)?
-    - Recipes using [onion](ingredient), please.
-    - In which recipes do I find [onion](ingredient)?
     - What dishes include [onion](ingredient)?
-    - I'd like to cook something with [onion](ingredient).
-    - Find me recipes featuring [onion](ingredient).
-    - Which recipes contain [onions](ingredient)?
-    - Show me dishes with [onions](ingredient).
-    - I have [onions](ingredient) at home, what can I cook?
-    - What can I make with [onions](ingredient)?
-    - Can you list the recipes with [onions](ingredient)?
+    - In which recipes do I find [onion](ingredient)?
     - Recipes using [onions](ingredient), please.
     - In which recipes do I find [onions](ingredient)?
-    - What dishes include [onions](ingredient)?
-    - I'd like to cook something with [onions](ingredient).
-    - Find me recipes featuring [onions](ingredient).
     - Which recipes contain [red onion](ingredient)?
-    - Show me dishes with [red onion](ingredient).
-    - I have [red onion](ingredient) at home, what can I cook?
-    - What can I make with [red onion](ingredient)?
-    - Can you list the recipes with [red onion](ingredient)?
     - Recipes using [red onion](ingredient), please.
-    - In which recipes do I find [red onion](ingredient)?
-    - What dishes include [red onion](ingredient)?
-    - I'd like to cook something with [red onion](ingredient).
-    - Find me recipes featuring [red onion](ingredient).
-    - Which recipes contain [shallots](ingredient)?
     - Show me dishes with [shallots](ingredient).
-    - I have [shallots](ingredient) at home, what can I cook?
     - What can I make with [shallots](ingredient)?
-    - Can you list the recipes with [shallots](ingredient)?
-    - Recipes using [shallots](ingredient), please.
-    - In which recipes do I find [shallots](ingredient)?
-    - What dishes include [shallots](ingredient)?
-    - I'd like to cook something with [shallots](ingredient).
-    - Find me recipes featuring [shallots](ingredient).
-    - Which recipes contain [garlic](ingredient)?
-    - Show me dishes with [garlic](ingredient).
-    - I have [garlic](ingredient) at home, what can I cook?
-    - What can I make with [garlic](ingredient)?
     - Can you list the recipes with [garlic](ingredient)?
-    - Recipes using [garlic](ingredient), please.
-    - In which recipes do I find [garlic](ingredient)?
-    - What dishes include [garlic](ingredient)?
-    - I'd like to cook something with [garlic](ingredient).
     - Find me recipes featuring [garlic](ingredient).
-    - Which recipes contain [scallions](ingredient)?
-    - Show me dishes with [scallions](ingredient).
-    - I have [scallions](ingredient) at home, what can I cook?
-    - What can I make with [scallions](ingredient)?
-    - Can you list the recipes with [scallions](ingredient)?
-    - Recipes using [scallions](ingredient), please.
-    - In which recipes do I find [scallions](ingredient)?
-    - What dishes include [scallions](ingredient)?
-    - I'd like to cook something with [scallions](ingredient).
     - Find me recipes featuring [scallions](ingredient).
-    - Which recipes contain [leeks](ingredient)?
-    - Show me dishes with [leeks](ingredient).
-    - I have [leeks](ingredient) at home, what can I cook?
-    - What can I make with [leeks](ingredient)?
+    - Show me dishes with [scallions](ingredient).
     - Can you list the recipes with [leeks](ingredient)?
-    - Recipes using [leeks](ingredient), please.
-    - In which recipes do I find [leeks](ingredient)?
-    - What dishes include [leeks](ingredient)?
-    - I'd like to cook something with [leeks](ingredient).
-    - Find me recipes featuring [leeks](ingredient).
-    - Which recipes contain [carrots](ingredient)?
-    - Show me dishes with [carrots](ingredient).
-    - I have [carrots](ingredient) at home, what can I cook?
-    - What can I make with [carrots](ingredient)?
+    - Which recipes contain [leeks](ingredient)?
     - Can you list the recipes with [carrots](ingredient)?
-    - Recipes using [carrots](ingredient), please.
-    - In which recipes do I find [carrots](ingredient)?
-    - What dishes include [carrots](ingredient)?
-    - I'd like to cook something with [carrots](ingredient).
-    - Find me recipes featuring [carrots](ingredient).
-    - Which recipes contain [celery](ingredient)?
-    - Show me dishes with [celery](ingredient).
-    - I have [celery](ingredient) at home, what can I cook?
-    - What can I make with [celery](ingredient)?
-    - Can you list the recipes with [celery](ingredient)?
-    - Recipes using [celery](ingredient), please.
-    - In which recipes do I find [celery](ingredient)?
-    - What dishes include [celery](ingredient)?
+    - I have [carrots](ingredient) at home, what can I cook?
     - I'd like to cook something with [celery](ingredient).
-    - Find me recipes featuring [celery](ingredient).
-    - Which recipes contain [cabbage](ingredient)?
-    - Show me dishes with [cabbage](ingredient).
-    - I have [cabbage](ingredient) at home, what can I cook?
-    - What can I make with [cabbage](ingredient)?
-    - Can you list the recipes with [cabbage](ingredient)?
-    - Recipes using [cabbage](ingredient), please.
+    - Recipes using [celery](ingredient), please.
     - In which recipes do I find [cabbage](ingredient)?
-    - What dishes include [cabbage](ingredient)?
-    - I'd like to cook something with [cabbage](ingredient).
-    - Find me recipes featuring [cabbage](ingredient).
-    - Which recipes contain [spinach](ingredient)?
-    - Show me dishes with [spinach](ingredient).
-    - I have [spinach](ingredient) at home, what can I cook?
-    - What can I make with [spinach](ingredient)?
-    - Can you list the recipes with [spinach](ingredient)?
-    - Recipes using [spinach](ingredient), please.
-    - In which recipes do I find [spinach](ingredient)?
-    - What dishes include [spinach](ingredient)?
+    - Which recipes contain [cabbage](ingredient)?
     - I'd like to cook something with [spinach](ingredient).
     - Find me recipes featuring [spinach](ingredient).
-    - Which recipes contain [kale](ingredient)?
-    - Show me dishes with [kale](ingredient).
-    - I have [kale](ingredient) at home, what can I cook?
-    - What can I make with [kale](ingredient)?
-    - Can you list the recipes with [kale](ingredient)?
-    - Recipes using [kale](ingredient), please.
     - In which recipes do I find [kale](ingredient)?
     - What dishes include [kale](ingredient)?
-    - I'd like to cook something with [kale](ingredient).
-    - Find me recipes featuring [kale](ingredient).
-    - Which recipes contain [lettuce](ingredient)?
-    - Show me dishes with [lettuce](ingredient).
-    - I have [lettuce](ingredient) at home, what can I cook?
-    - What can I make with [lettuce](ingredient)?
     - Can you list the recipes with [lettuce](ingredient)?
-    - Recipes using [lettuce](ingredient), please.
-    - In which recipes do I find [lettuce](ingredient)?
     - What dishes include [lettuce](ingredient)?
-    - I'd like to cook something with [lettuce](ingredient).
-    - Find me recipes featuring [lettuce](ingredient).
-    - Which recipes contain [mushrooms](ingredient)?
-    - Show me dishes with [mushrooms](ingredient).
     - I have [mushrooms](ingredient) at home, what can I cook?
-    - What can I make with [mushrooms](ingredient)?
-    - Can you list the recipes with [mushrooms](ingredient)?
-    - Recipes using [mushrooms](ingredient), please.
-    - In which recipes do I find [mushrooms](ingredient)?
-    - What dishes include [mushrooms](ingredient)?
-    - I'd like to cook something with [mushrooms](ingredient).
     - Find me recipes featuring [mushrooms](ingredient).
-    - Which recipes contain [broccoli](ingredient)?
-    - Show me dishes with [broccoli](ingredient).
-    - I have [broccoli](ingredient) at home, what can I cook?
-    - What can I make with [broccoli](ingredient)?
     - Can you list the recipes with [broccoli](ingredient)?
-    - Recipes using [broccoli](ingredient), please.
-    - In which recipes do I find [broccoli](ingredient)?
-    - What dishes include [broccoli](ingredient)?
-    - I'd like to cook something with [broccoli](ingredient).
     - Find me recipes featuring [broccoli](ingredient).
-    - Which recipes contain [cauliflower](ingredient)?
-    - Show me dishes with [cauliflower](ingredient).
-    - I have [cauliflower](ingredient) at home, what can I cook?
-    - What can I make with [cauliflower](ingredient)?
     - Can you list the recipes with [cauliflower](ingredient)?
-    - Recipes using [cauliflower](ingredient), please.
     - In which recipes do I find [cauliflower](ingredient)?
-    - What dishes include [cauliflower](ingredient)?
-    - I'd like to cook something with [cauliflower](ingredient).
-    - Find me recipes featuring [cauliflower](ingredient).
-    - Which recipes contain [zucchini](ingredient)?
-    - Show me dishes with [zucchini](ingredient).
-    - I have [zucchini](ingredient) at home, what can I cook?
-    - What can I make with [zucchini](ingredient)?
-    - Can you list the recipes with [zucchini](ingredient)?
-    - Recipes using [zucchini](ingredient), please.
-    - In which recipes do I find [zucchini](ingredient)?
-    - What dishes include [zucchini](ingredient)?
     - I'd like to cook something with [zucchini](ingredient).
-    - Find me recipes featuring [zucchini](ingredient).
-    - Which recipes contain [eggplant](ingredient)?
+    - In which recipes do I find [zucchini](ingredient)?
     - Show me dishes with [eggplant](ingredient).
-    - I have [eggplant](ingredient) at home, what can I cook?
     - What can I make with [eggplant](ingredient)?
-    - Can you list the recipes with [eggplant](ingredient)?
-    - Recipes using [eggplant](ingredient), please.
-    - In which recipes do I find [eggplant](ingredient)?
-    - What dishes include [eggplant](ingredient)?
-    - I'd like to cook something with [eggplant](ingredient).
-    - Find me recipes featuring [eggplant](ingredient).
-    - Which recipes contain [pumpkin](ingredient)?
-    - Show me dishes with [pumpkin](ingredient).
-    - I have [pumpkin](ingredient) at home, what can I cook?
-    - What can I make with [pumpkin](ingredient)?
-    - Can you list the recipes with [pumpkin](ingredient)?
-    - Recipes using [pumpkin](ingredient), please.
-    - In which recipes do I find [pumpkin](ingredient)?
-    - What dishes include [pumpkin](ingredient)?
     - I'd like to cook something with [pumpkin](ingredient).
-    - Find me recipes featuring [pumpkin](ingredient).
-    - Which recipes contain [butternut squash](ingredient)?
-    - Show me dishes with [butternut squash](ingredient).
-    - I have [butternut squash](ingredient) at home, what can I cook?
-    - What can I make with [butternut squash](ingredient)?
-    - Can you list the recipes with [butternut squash](ingredient)?
-    - Recipes using [butternut squash](ingredient), please.
-    - In which recipes do I find [butternut squash](ingredient)?
+    - What can I make with [pumpkin](ingredient)?
     - What dishes include [butternut squash](ingredient)?
-    - I'd like to cook something with [butternut squash](ingredient).
-    - Find me recipes featuring [butternut squash](ingredient).
-    - Which recipes contain [cucumber](ingredient)?
+    - In which recipes do I find [butternut squash](ingredient)?
     - Show me dishes with [cucumber](ingredient).
     - I have [cucumber](ingredient) at home, what can I cook?
-    - What can I make with [cucumber](ingredient)?
-    - Can you list the recipes with [cucumber](ingredient)?
-    - Recipes using [cucumber](ingredient), please.
-    - In which recipes do I find [cucumber](ingredient)?
-    - What dishes include [cucumber](ingredient)?
-    - I'd like to cook something with [cucumber](ingredient).
-    - Find me recipes featuring [cucumber](ingredient).
-    - Which recipes contain [bell pepper](ingredient)?
-    - Show me dishes with [bell pepper](ingredient).
-    - I have [bell pepper](ingredient) at home, what can I cook?
     - What can I make with [bell pepper](ingredient)?
-    - Can you list the recipes with [bell pepper](ingredient)?
     - Recipes using [bell pepper](ingredient), please.
-    - In which recipes do I find [bell pepper](ingredient)?
-    - What dishes include [bell pepper](ingredient)?
-    - I'd like to cook something with [bell pepper](ingredient).
-    - Find me recipes featuring [bell pepper](ingredient).
     - Which recipes contain [bell peppers](ingredient)?
-    - Show me dishes with [bell peppers](ingredient).
-    - I have [bell peppers](ingredient) at home, what can I cook?
-    - What can I make with [bell peppers](ingredient)?
-    - Can you list the recipes with [bell peppers](ingredient)?
-    - Recipes using [bell peppers](ingredient), please.
     - In which recipes do I find [bell peppers](ingredient)?
-    - What dishes include [bell peppers](ingredient)?
-    - I'd like to cook something with [bell peppers](ingredient).
-    - Find me recipes featuring [bell peppers](ingredient).
-    - Which recipes contain [peppers](ingredient)?
-    - Show me dishes with [peppers](ingredient).
-    - I have [peppers](ingredient) at home, what can I cook?
     - What can I make with [peppers](ingredient)?
-    - Can you list the recipes with [peppers](ingredient)?
-    - Recipes using [peppers](ingredient), please.
     - In which recipes do I find [peppers](ingredient)?
-    - What dishes include [peppers](ingredient)?
-    - I'd like to cook something with [peppers](ingredient).
-    - Find me recipes featuring [peppers](ingredient).
-    - Which recipes contain [jalapeno](ingredient)?
-    - Show me dishes with [jalapeno](ingredient).
-    - I have [jalapeno](ingredient) at home, what can I cook?
-    - What can I make with [jalapeno](ingredient)?
-    - Can you list the recipes with [jalapeno](ingredient)?
-    - Recipes using [jalapeno](ingredient), please.
-    - In which recipes do I find [jalapeno](ingredient)?
     - What dishes include [jalapeno](ingredient)?
-    - I'd like to cook something with [jalapeno](ingredient).
-    - Find me recipes featuring [jalapeno](ingredient).
-    - Which recipes contain [chili](ingredient)?
-    - Show me dishes with [chili](ingredient).
-    - I have [chili](ingredient) at home, what can I cook?
-    - What can I make with [chili](ingredient)?
-    - Can you list the recipes with [chili](ingredient)?
-    - Recipes using [chili](ingredient), please.
-    - In which recipes do I find [chili](ingredient)?
-    - What dishes include [chili](ingredient)?
+    - Can you list the recipes with [jalapeno](ingredient)?
     - I'd like to cook something with [chili](ingredient).
     - Find me recipes featuring [chili](ingredient).
-    - Which recipes contain [avocado](ingredient)?
-    - Show me dishes with [avocado](ingredient).
-    - I have [avocado](ingredient) at home, what can I cook?
     - What can I make with [avocado](ingredient)?
-    - Can you list the recipes with [avocado](ingredient)?
-    - Recipes using [avocado](ingredient), please.
-    - In which recipes do I find [avocado](ingredient)?
-    - What dishes include [avocado](ingredient)?
-    - I'd like to cook something with [avocado](ingredient).
-    - Find me recipes featuring [avocado](ingredient).
-    - Which recipes contain [corn](ingredient)?
-    - Show me dishes with [corn](ingredient).
-    - I have [corn](ingredient) at home, what can I cook?
-    - What can I make with [corn](ingredient)?
-    - Can you list the recipes with [corn](ingredient)?
-    - Recipes using [corn](ingredient), please.
+    - Show me dishes with [avocado](ingredient).
     - In which recipes do I find [corn](ingredient)?
     - What dishes include [corn](ingredient)?
-    - I'd like to cook something with [corn](ingredient).
-    - Find me recipes featuring [corn](ingredient).
     - Which recipes contain [lemon](ingredient)?
-    - Show me dishes with [lemon](ingredient).
     - I have [lemon](ingredient) at home, what can I cook?
-    - What can I make with [lemon](ingredient)?
-    - Can you list the recipes with [lemon](ingredient)?
-    - Recipes using [lemon](ingredient), please.
-    - In which recipes do I find [lemon](ingredient)?
-    - What dishes include [lemon](ingredient)?
-    - I'd like to cook something with [lemon](ingredient).
-    - Find me recipes featuring [lemon](ingredient).
-    - Which recipes contain [lime](ingredient)?
-    - Show me dishes with [lime](ingredient).
-    - I have [lime](ingredient) at home, what can I cook?
-    - What can I make with [lime](ingredient)?
-    - Can you list the recipes with [lime](ingredient)?
-    - Recipes using [lime](ingredient), please.
-    - In which recipes do I find [lime](ingredient)?
     - What dishes include [lime](ingredient)?
-    - I'd like to cook something with [lime](ingredient).
     - Find me recipes featuring [lime](ingredient).
-    - Which recipes contain [orange](ingredient)?
-    - Show me dishes with [orange](ingredient).
-    - I have [orange](ingredient) at home, what can I cook?
-    - What can I make with [orange](ingredient)?
-    - Can you list the recipes with [orange](ingredient)?
-    - Recipes using [orange](ingredient), please.
-    - In which recipes do I find [orange](ingredient)?
-    - What dishes include [orange](ingredient)?
     - I'd like to cook something with [orange](ingredient).
-    - Find me recipes featuring [orange](ingredient).
-    - Which recipes contain [orange juice](ingredient)?
+    - What dishes include [orange](ingredient)?
     - Show me dishes with [orange juice](ingredient).
-    - I have [orange juice](ingredient) at home, what can I cook?
     - What can I make with [orange juice](ingredient)?
-    - Can you list the recipes with [orange juice](ingredient)?
-    - Recipes using [orange juice](ingredient), please.
-    - In which recipes do I find [orange juice](ingredient)?
-    - What dishes include [orange juice](ingredient)?
-    - I'd like to cook something with [orange juice](ingredient).
-    - Find me recipes featuring [orange juice](ingredient).
-    - Which recipes contain [apple](ingredient)?
     - Show me dishes with [apple](ingredient).
-    - I have [apple](ingredient) at home, what can I cook?
-    - What can I make with [apple](ingredient)?
-    - Can you list the recipes with [apple](ingredient)?
-    - Recipes using [apple](ingredient), please.
-    - In which recipes do I find [apple](ingredient)?
     - What dishes include [apple](ingredient)?
-    - I'd like to cook something with [apple](ingredient).
-    - Find me recipes featuring [apple](ingredient).
     - Which recipes contain [apples](ingredient)?
-    - Show me dishes with [apples](ingredient).
     - I have [apples](ingredient) at home, what can I cook?
-    - What can I make with [apples](ingredient)?
-    - Can you list the recipes with [apples](ingredient)?
-    - Recipes using [apples](ingredient), please.
-    - In which recipes do I find [apples](ingredient)?
-    - What dishes include [apples](ingredient)?
-    - I'd like to cook something with [apples](ingredient).
-    - Find me recipes featuring [apples](ingredient).
-    - Which recipes contain [banana](ingredient)?
-    - Show me dishes with [banana](ingredient).
-    - I have [banana](ingredient) at home, what can I cook?
-    - What can I make with [banana](ingredient)?
     - Can you list the recipes with [banana](ingredient)?
-    - Recipes using [banana](ingredient), please.
-    - In which recipes do I find [banana](ingredient)?
-    - What dishes include [banana](ingredient)?
-    - I'd like to cook something with [banana](ingredient).
-    - Find me recipes featuring [banana](ingredient).
-    - Which recipes contain [bananas](ingredient)?
-    - Show me dishes with [bananas](ingredient).
-    - I have [bananas](ingredient) at home, what can I cook?
-    - What can I make with [bananas](ingredient)?
-    - Can you list the recipes with [bananas](ingredient)?
-    - Recipes using [bananas](ingredient), please.
+    - I have [banana](ingredient) at home, what can I cook?
     - In which recipes do I find [bananas](ingredient)?
-    - What dishes include [bananas](ingredient)?
-    - I'd like to cook something with [bananas](ingredient).
-    - Find me recipes featuring [bananas](ingredient).
-    - Which recipes contain [pineapple](ingredient)?
-    - Show me dishes with [pineapple](ingredient).
-    - I have [pineapple](ingredient) at home, what can I cook?
-    - What can I make with [pineapple](ingredient)?
-    - Can you list the recipes with [pineapple](ingredient)?
-    - Recipes using [pineapple](ingredient), please.
-    - In which recipes do I find [pineapple](ingredient)?
-    - What dishes include [pineapple](ingredient)?
-    - I'd like to cook something with [pineapple](ingredient).
+    - Show me dishes with [bananas](ingredient).
     - Find me recipes featuring [pineapple](ingredient).
-    - Which recipes contain [strawberries](ingredient)?
-    - Show me dishes with [strawberries](ingredient).
-    - I have [strawberries](ingredient) at home, what can I cook?
-    - What can I make with [strawberries](ingredient)?
-    - Can you list the recipes with [strawberries](ingredient)?
-    - Recipes using [strawberries](ingredient), please.
-    - In which recipes do I find [strawberries](ingredient)?
-    - What dishes include [strawberries](ingredient)?
-    - I'd like to cook something with [strawberries](ingredient).
+    - What can I make with [pineapple](ingredient)?
     - Find me recipes featuring [strawberries](ingredient).
-    - Which recipes contain [blueberries](ingredient)?
-    - Show me dishes with [blueberries](ingredient).
-    - I have [blueberries](ingredient) at home, what can I cook?
-    - What can I make with [blueberries](ingredient)?
-    - Can you list the recipes with [blueberries](ingredient)?
-    - Recipes using [blueberries](ingredient), please.
-    - In which recipes do I find [blueberries](ingredient)?
+    - Which recipes contain [strawberries](ingredient)?
     - What dishes include [blueberries](ingredient)?
-    - I'd like to cook something with [blueberries](ingredient).
-    - Find me recipes featuring [blueberries](ingredient).
-    - Which recipes contain [raspberries](ingredient)?
-    - Show me dishes with [raspberries](ingredient).
-    - I have [raspberries](ingredient) at home, what can I cook?
+    - Can you list the recipes with [blueberries](ingredient)?
     - What can I make with [raspberries](ingredient)?
-    - Can you list the recipes with [raspberries](ingredient)?
-    - Recipes using [raspberries](ingredient), please.
-    - In which recipes do I find [raspberries](ingredient)?
     - What dishes include [raspberries](ingredient)?
-    - I'd like to cook something with [raspberries](ingredient).
-    - Find me recipes featuring [raspberries](ingredient).
     - Which recipes contain [milk](ingredient)?
-    - Show me dishes with [milk](ingredient).
-    - I have [milk](ingredient) at home, what can I cook?
-    - What can I make with [milk](ingredient)?
-    - Can you list the recipes with [milk](ingredient)?
-    - Recipes using [milk](ingredient), please.
     - In which recipes do I find [milk](ingredient)?
-    - What dishes include [milk](ingredient)?
-    - I'd like to cook something with [milk](ingredient).
-    - Find me recipes featuring [milk](ingredient).
     - Which recipes contain [buttermilk](ingredient)?
-    - Show me dishes with [buttermilk](ingredient).
-    - I have [buttermilk](ingredient) at home, what can I cook?
     - What can I make with [buttermilk](ingredient)?
-    - Can you list the recipes with [buttermilk](ingredient)?
-    - Recipes using [buttermilk](ingredient), please.
-    - In which recipes do I find [buttermilk](ingredient)?
-    - What dishes include [buttermilk](ingredient)?
-    - I'd like to cook something with [buttermilk](ingredient).
-    - Find me recipes featuring [buttermilk](ingredient).
-    - Which recipes contain [cream](ingredient)?
-    - Show me dishes with [cream](ingredient).
-    - I have [cream](ingredient) at home, what can I cook?
-    - What can I make with [cream](ingredient)?
-    - Can you list the recipes with [cream](ingredient)?
-    - Recipes using [cream](ingredient), please.
     - In which recipes do I find [cream](ingredient)?
-    - What dishes include [cream](ingredient)?
-    - I'd like to cook something with [cream](ingredient).
-    - Find me recipes featuring [cream](ingredient).
-    - Which recipes contain [sour cream](ingredient)?
-    - Show me dishes with [sour cream](ingredient).
-    - I have [sour cream](ingredient) at home, what can I cook?
-    - What can I make with [sour cream](ingredient)?
-    - Can you list the recipes with [sour cream](ingredient)?
+    - Show me dishes with [cream](ingredient).
     - Recipes using [sour cream](ingredient), please.
-    - In which recipes do I find [sour cream](ingredient)?
-    - What dishes include [sour cream](ingredient)?
-    - I'd like to cook something with [sour cream](ingredient).
-    - Find me recipes featuring [sour cream](ingredient).
-    - Which recipes contain [cream cheese](ingredient)?
-    - Show me dishes with [cream cheese](ingredient).
-    - I have [cream cheese](ingredient) at home, what can I cook?
-    - What can I make with [cream cheese](ingredient)?
-    - Can you list the recipes with [cream cheese](ingredient)?
-    - Recipes using [cream cheese](ingredient), please.
+    - What can I make with [sour cream](ingredient)?
     - In which recipes do I find [cream cheese](ingredient)?
-    - What dishes include [cream cheese](ingredient)?
-    - I'd like to cook something with [cream cheese](ingredient).
-    - Find me recipes featuring [cream cheese](ingredient).
-    - Which recipes contain [yogurt](ingredient)?
-    - Show me dishes with [yogurt](ingredient).
-    - I have [yogurt](ingredient) at home, what can I cook?
-    - What can I make with [yogurt](ingredient)?
+    - Recipes using [cream cheese](ingredient), please.
     - Can you list the recipes with [yogurt](ingredient)?
-    - Recipes using [yogurt](ingredient), please.
-    - In which recipes do I find [yogurt](ingredient)?
-    - What dishes include [yogurt](ingredient)?
     - I'd like to cook something with [yogurt](ingredient).
-    - Find me recipes featuring [yogurt](ingredient).
-    - Which recipes contain [butter](ingredient)?
-    - Show me dishes with [butter](ingredient).
-    - I have [butter](ingredient) at home, what can I cook?
     - What can I make with [butter](ingredient)?
     - Can you list the recipes with [butter](ingredient)?
-    - Recipes using [butter](ingredient), please.
-    - In which recipes do I find [butter](ingredient)?
-    - What dishes include [butter](ingredient)?
-    - I'd like to cook something with [butter](ingredient).
-    - Find me recipes featuring [butter](ingredient).
-    - Which recipes contain [cheese](ingredient)?
-    - Show me dishes with [cheese](ingredient).
-    - I have [cheese](ingredient) at home, what can I cook?
-    - What can I make with [cheese](ingredient)?
-    - Can you list the recipes with [cheese](ingredient)?
-    - Recipes using [cheese](ingredient), please.
-    - In which recipes do I find [cheese](ingredient)?
     - What dishes include [cheese](ingredient)?
-    - I'd like to cook something with [cheese](ingredient).
-    - Find me recipes featuring [cheese](ingredient).
-    - Which recipes contain [cheddar](ingredient)?
+    - What can I make with [cheese](ingredient)?
     - Show me dishes with [cheddar](ingredient).
-    - I have [cheddar](ingredient) at home, what can I cook?
-    - What can I make with [cheddar](ingredient)?
-    - Can you list the recipes with [cheddar](ingredient)?
-    - Recipes using [cheddar](ingredient), please.
-    - In which recipes do I find [cheddar](ingredient)?
     - What dishes include [cheddar](ingredient)?
-    - I'd like to cook something with [cheddar](ingredient).
-    - Find me recipes featuring [cheddar](ingredient).
-    - Which recipes contain [parmesan](ingredient)?
-    - Show me dishes with [parmesan](ingredient).
-    - I have [parmesan](ingredient) at home, what can I cook?
-    - What can I make with [parmesan](ingredient)?
-    - Can you list the recipes with [parmesan](ingredient)?
-    - Recipes using [parmesan](ingredient), please.
-    - In which recipes do I find [parmesan](ingredient)?
     - What dishes include [parmesan](ingredient)?
-    - I'd like to cook something with [parmesan](ingredient).
-    - Find me recipes featuring [parmesan](ingredient).
-    - Which recipes contain [mozzarella](ingredient)?
-    - Show me dishes with [mozzarella](ingredient).
-    - I have [mozzarella](ingredient) at home, what can I cook?
-    - What can I make with [mozzarella](ingredient)?
-    - Can you list the recipes with [mozzarella](ingredient)?
-    - Recipes using [mozzarella](ingredient), please.
-    - In which recipes do I find [mozzarella](ingredient)?
-    - What dishes include [mozzarella](ingredient)?
-    - I'd like to cook something with [mozzarella](ingredient).
+    - In which recipes do I find [parmesan](ingredient)?
     - Find me recipes featuring [mozzarella](ingredient).
+    - I have [mozzarella](ingredient) at home, what can I cook?
     - Which recipes contain [feta](ingredient)?
-    - Show me dishes with [feta](ingredient).
     - I have [feta](ingredient) at home, what can I cook?
-    - What can I make with [feta](ingredient)?
-    - Can you list the recipes with [feta](ingredient)?
-    - Recipes using [feta](ingredient), please.
-    - In which recipes do I find [feta](ingredient)?
-    - What dishes include [feta](ingredient)?
-    - I'd like to cook something with [feta](ingredient).
-    - Find me recipes featuring [feta](ingredient).
-    - Which recipes contain [ricotta](ingredient)?
-    - Show me dishes with [ricotta](ingredient).
     - I have [ricotta](ingredient) at home, what can I cook?
-    - What can I make with [ricotta](ingredient)?
-    - Can you list the recipes with [ricotta](ingredient)?
-    - Recipes using [ricotta](ingredient), please.
     - In which recipes do I find [ricotta](ingredient)?
-    - What dishes include [ricotta](ingredient)?
-    - I'd like to cook something with [ricotta](ingredient).
-    - Find me recipes featuring [ricotta](ingredient).
-    - Which recipes contain [olive oil](ingredient)?
-    - Show me dishes with [olive oil](ingredient).
-    - I have [olive oil](ingredient) at home, what can I cook?
-    - What can I make with [olive oil](ingredient)?
-    - Can you list the recipes with [olive oil](ingredient)?
     - Recipes using [olive oil](ingredient), please.
-    - In which recipes do I find [olive oil](ingredient)?
-    - What dishes include [olive oil](ingredient)?
-    - I'd like to cook something with [olive oil](ingredient).
-    - Find me recipes featuring [olive oil](ingredient).
-    - Which recipes contain [vegetable oil](ingredient)?
-    - Show me dishes with [vegetable oil](ingredient).
-    - I have [vegetable oil](ingredient) at home, what can I cook?
-    - What can I make with [vegetable oil](ingredient)?
-    - Can you list the recipes with [vegetable oil](ingredient)?
+    - Show me dishes with [olive oil](ingredient).
     - Recipes using [vegetable oil](ingredient), please.
-    - In which recipes do I find [vegetable oil](ingredient)?
-    - What dishes include [vegetable oil](ingredient)?
-    - I'd like to cook something with [vegetable oil](ingredient).
-    - Find me recipes featuring [vegetable oil](ingredient).
-    - Which recipes contain [coconut milk](ingredient)?
-    - Show me dishes with [coconut milk](ingredient).
-    - I have [coconut milk](ingredient) at home, what can I cook?
-    - What can I make with [coconut milk](ingredient)?
-    - Can you list the recipes with [coconut milk](ingredient)?
-    - Recipes using [coconut milk](ingredient), please.
-    - In which recipes do I find [coconut milk](ingredient)?
+    - What can I make with [vegetable oil](ingredient)?
     - What dishes include [coconut milk](ingredient)?
-    - I'd like to cook something with [coconut milk](ingredient).
-    - Find me recipes featuring [coconut milk](ingredient).
-    - Which recipes contain [soy sauce](ingredient)?
-    - Show me dishes with [soy sauce](ingredient).
-    - I have [soy sauce](ingredient) at home, what can I cook?
-    - What can I make with [soy sauce](ingredient)?
-    - Can you list the recipes with [soy sauce](ingredient)?
+    - Which recipes contain [coconut milk](ingredient)?
     - Recipes using [soy sauce](ingredient), please.
-    - In which recipes do I find [soy sauce](ingredient)?
-    - What dishes include [soy sauce](ingredient)?
-    - I'd like to cook something with [soy sauce](ingredient).
     - Find me recipes featuring [soy sauce](ingredient).
-    - Which recipes contain [vinegar](ingredient)?
     - Show me dishes with [vinegar](ingredient).
-    - I have [vinegar](ingredient) at home, what can I cook?
-    - What can I make with [vinegar](ingredient)?
     - Can you list the recipes with [vinegar](ingredient)?
-    - Recipes using [vinegar](ingredient), please.
-    - In which recipes do I find [vinegar](ingredient)?
-    - What dishes include [vinegar](ingredient)?
-    - I'd like to cook something with [vinegar](ingredient).
-    - Find me recipes featuring [vinegar](ingredient).
-    - Which recipes contain [apple cider vinegar](ingredient)?
     - Show me dishes with [apple cider vinegar](ingredient).
-    - I have [apple cider vinegar](ingredient) at home, what can I cook?
-    - What can I make with [apple cider vinegar](ingredient)?
-    - Can you list the recipes with [apple cider vinegar](ingredient)?
-    - Recipes using [apple cider vinegar](ingredient), please.
-    - In which recipes do I find [apple cider vinegar](ingredient)?
-    - What dishes include [apple cider vinegar](ingredient)?
     - I'd like to cook something with [apple cider vinegar](ingredient).
-    - Find me recipes featuring [apple cider vinegar](ingredient).
-    - Which recipes contain [mayonnaise](ingredient)?
-    - Show me dishes with [mayonnaise](ingredient).
-    - I have [mayonnaise](ingredient) at home, what can I cook?
-    - What can I make with [mayonnaise](ingredient)?
-    - Can you list the recipes with [mayonnaise](ingredient)?
     - Recipes using [mayonnaise](ingredient), please.
-    - In which recipes do I find [mayonnaise](ingredient)?
-    - What dishes include [mayonnaise](ingredient)?
-    - I'd like to cook something with [mayonnaise](ingredient).
-    - Find me recipes featuring [mayonnaise](ingredient).
+    - Can you list the recipes with [mayonnaise](ingredient)?
     - Which recipes contain [mustard](ingredient)?
-    - Show me dishes with [mustard](ingredient).
-    - I have [mustard](ingredient) at home, what can I cook?
-    - What can I make with [mustard](ingredient)?
-    - Can you list the recipes with [mustard](ingredient)?
-    - Recipes using [mustard](ingredient), please.
-    - In which recipes do I find [mustard](ingredient)?
     - What dishes include [mustard](ingredient)?
-    - I'd like to cook something with [mustard](ingredient).
-    - Find me recipes featuring [mustard](ingredient).
-    - Which recipes contain [honey](ingredient)?
-    - Show me dishes with [honey](ingredient).
-    - I have [honey](ingredient) at home, what can I cook?
-    - What can I make with [honey](ingredient)?
-    - Can you list the recipes with [honey](ingredient)?
-    - Recipes using [honey](ingredient), please.
-    - In which recipes do I find [honey](ingredient)?
     - What dishes include [honey](ingredient)?
-    - I'd like to cook something with [honey](ingredient).
-    - Find me recipes featuring [honey](ingredient).
-    - Which recipes contain [ketchup](ingredient)?
-    - Show me dishes with [ketchup](ingredient).
-    - I have [ketchup](ingredient) at home, what can I cook?
-    - What can I make with [ketchup](ingredient)?
-    - Can you list the recipes with [ketchup](ingredient)?
-    - Recipes using [ketchup](ingredient), please.
-    - In which recipes do I find [ketchup](ingredient)?
+    - What can I make with [honey](ingredient)?
     - What dishes include [ketchup](ingredient)?
-    - I'd like to cook something with [ketchup](ingredient).
-    - Find me recipes featuring [ketchup](ingredient).
-    - Which recipes contain [marinara sauce](ingredient)?
-    - Show me dishes with [marinara sauce](ingredient).
-    - I have [marinara sauce](ingredient) at home, what can I cook?
-    - What can I make with [marinara sauce](ingredient)?
-    - Can you list the recipes with [marinara sauce](ingredient)?
-    - Recipes using [marinara sauce](ingredient), please.
+    - Which recipes contain [ketchup](ingredient)?
     - In which recipes do I find [marinara sauce](ingredient)?
-    - What dishes include [marinara sauce](ingredient)?
-    - I'd like to cook something with [marinara sauce](ingredient).
-    - Find me recipes featuring [marinara sauce](ingredient).
+    - Which recipes contain [marinara sauce](ingredient)?
     - Which recipes contain [chicken broth](ingredient)?
-    - Show me dishes with [chicken broth](ingredient).
-    - I have [chicken broth](ingredient) at home, what can I cook?
-    - What can I make with [chicken broth](ingredient)?
     - Can you list the recipes with [chicken broth](ingredient)?
-    - Recipes using [chicken broth](ingredient), please.
-    - In which recipes do I find [chicken broth](ingredient)?
-    - What dishes include [chicken broth](ingredient)?
-    - I'd like to cook something with [chicken broth](ingredient).
-    - Find me recipes featuring [chicken broth](ingredient).
-    - Which recipes contain [vegetable broth](ingredient)?
-    - Show me dishes with [vegetable broth](ingredient).
-    - I have [vegetable broth](ingredient) at home, what can I cook?
-    - What can I make with [vegetable broth](ingredient)?
-    - Can you list the recipes with [vegetable broth](ingredient)?
-    - Recipes using [vegetable broth](ingredient), please.
-    - In which recipes do I find [vegetable broth](ingredient)?
-    - What dishes include [vegetable broth](ingredient)?
-    - I'd like to cook something with [vegetable broth](ingredient).
     - Find me recipes featuring [vegetable broth](ingredient).
-    - Which recipes contain [beef broth](ingredient)?
-    - Show me dishes with [beef broth](ingredient).
-    - I have [beef broth](ingredient) at home, what can I cook?
-    - What can I make with [beef broth](ingredient)?
-    - Can you list the recipes with [beef broth](ingredient)?
-    - Recipes using [beef broth](ingredient), please.
-    - In which recipes do I find [beef broth](ingredient)?
-    - What dishes include [beef broth](ingredient)?
-    - I'd like to cook something with [beef broth](ingredient).
+    - Recipes using [vegetable broth](ingredient), please.
     - Find me recipes featuring [beef broth](ingredient).
-    - Which recipes contain [salt](ingredient)?
-    - Show me dishes with [salt](ingredient).
-    - I have [salt](ingredient) at home, what can I cook?
-    - What can I make with [salt](ingredient)?
-    - Can you list the recipes with [salt](ingredient)?
+    - Which recipes contain [beef broth](ingredient)?
     - Recipes using [salt](ingredient), please.
-    - In which recipes do I find [salt](ingredient)?
-    - What dishes include [salt](ingredient)?
-    - I'd like to cook something with [salt](ingredient).
-    - Find me recipes featuring [salt](ingredient).
-    - Which recipes contain [black pepper](ingredient)?
-    - Show me dishes with [black pepper](ingredient).
-    - I have [black pepper](ingredient) at home, what can I cook?
-    - What can I make with [black pepper](ingredient)?
-    - Can you list the recipes with [black pepper](ingredient)?
-    - Recipes using [black pepper](ingredient), please.
-    - In which recipes do I find [black pepper](ingredient)?
-    - What dishes include [black pepper](ingredient)?
-    - I'd like to cook something with [black pepper](ingredient).
+    - Can you list the recipes with [salt](ingredient)?
     - Find me recipes featuring [black pepper](ingredient).
-    - Which recipes contain [pepper](ingredient)?
-    - Show me dishes with [pepper](ingredient).
-    - I have [pepper](ingredient) at home, what can I cook?
-    - What can I make with [pepper](ingredient)?
-    - Can you list the recipes with [pepper](ingredient)?
-    - Recipes using [pepper](ingredient), please.
-    - In which recipes do I find [pepper](ingredient)?
+    - Show me dishes with [black pepper](ingredient).
     - What dishes include [pepper](ingredient)?
-    - I'd like to cook something with [pepper](ingredient).
     - Find me recipes featuring [pepper](ingredient).
-    - Which recipes contain [cinnamon](ingredient)?
-    - Show me dishes with [cinnamon](ingredient).
-    - I have [cinnamon](ingredient) at home, what can I cook?
-    - What can I make with [cinnamon](ingredient)?
     - Can you list the recipes with [cinnamon](ingredient)?
-    - Recipes using [cinnamon](ingredient), please.
     - In which recipes do I find [cinnamon](ingredient)?
-    - What dishes include [cinnamon](ingredient)?
-    - I'd like to cook something with [cinnamon](ingredient).
-    - Find me recipes featuring [cinnamon](ingredient).
-    - Which recipes contain [ginger](ingredient)?
-    - Show me dishes with [ginger](ingredient).
-    - I have [ginger](ingredient) at home, what can I cook?
-    - What can I make with [ginger](ingredient)?
-    - Can you list the recipes with [ginger](ingredient)?
-    - Recipes using [ginger](ingredient), please.
-    - In which recipes do I find [ginger](ingredient)?
     - What dishes include [ginger](ingredient)?
-    - I'd like to cook something with [ginger](ingredient).
-    - Find me recipes featuring [ginger](ingredient).
-    - Which recipes contain [cumin](ingredient)?
-    - Show me dishes with [cumin](ingredient).
-    - I have [cumin](ingredient) at home, what can I cook?
-    - What can I make with [cumin](ingredient)?
+    - I have [ginger](ingredient) at home, what can I cook?
     - Can you list the recipes with [cumin](ingredient)?
-    - Recipes using [cumin](ingredient), please.
-    - In which recipes do I find [cumin](ingredient)?
-    - What dishes include [cumin](ingredient)?
-    - I'd like to cook something with [cumin](ingredient).
-    - Find me recipes featuring [cumin](ingredient).
-    - Which recipes contain [coriander](ingredient)?
-    - Show me dishes with [coriander](ingredient).
-    - I have [coriander](ingredient) at home, what can I cook?
-    - What can I make with [coriander](ingredient)?
-    - Can you list the recipes with [coriander](ingredient)?
+    - I have [cumin](ingredient) at home, what can I cook?
     - Recipes using [coriander](ingredient), please.
-    - In which recipes do I find [coriander](ingredient)?
     - What dishes include [coriander](ingredient)?
-    - I'd like to cook something with [coriander](ingredient).
-    - Find me recipes featuring [coriander](ingredient).
-    - Which recipes contain [paprika](ingredient)?
     - Show me dishes with [paprika](ingredient).
-    - I have [paprika](ingredient) at home, what can I cook?
-    - What can I make with [paprika](ingredient)?
-    - Can you list the recipes with [paprika](ingredient)?
-    - Recipes using [paprika](ingredient), please.
-    - In which recipes do I find [paprika](ingredient)?
-    - What dishes include [paprika](ingredient)?
     - I'd like to cook something with [paprika](ingredient).
-    - Find me recipes featuring [paprika](ingredient).
-    - Which recipes contain [turmeric](ingredient)?
-    - Show me dishes with [turmeric](ingredient).
-    - I have [turmeric](ingredient) at home, what can I cook?
     - What can I make with [turmeric](ingredient)?
-    - Can you list the recipes with [turmeric](ingredient)?
-    - Recipes using [turmeric](ingredient), please.
     - In which recipes do I find [turmeric](ingredient)?
-    - What dishes include [turmeric](ingredient)?
-    - I'd like to cook something with [turmeric](ingredient).
-    - Find me recipes featuring [turmeric](ingredient).
-    - Which recipes contain [oregano](ingredient)?
-    - Show me dishes with [oregano](ingredient).
-    - I have [oregano](ingredient) at home, what can I cook?
-    - What can I make with [oregano](ingredient)?
-    - Can you list the recipes with [oregano](ingredient)?
-    - Recipes using [oregano](ingredient), please.
-    - In which recipes do I find [oregano](ingredient)?
-    - What dishes include [oregano](ingredient)?
     - I'd like to cook something with [oregano](ingredient).
     - Find me recipes featuring [oregano](ingredient).
-    - Which recipes contain [thyme](ingredient)?
     - Show me dishes with [thyme](ingredient).
-    - I have [thyme](ingredient) at home, what can I cook?
-    - What can I make with [thyme](ingredient)?
-    - Can you list the recipes with [thyme](ingredient)?
-    - Recipes using [thyme](ingredient), please.
-    - In which recipes do I find [thyme](ingredient)?
-    - What dishes include [thyme](ingredient)?
-    - I'd like to cook something with [thyme](ingredient).
     - Find me recipes featuring [thyme](ingredient).
-    - Which recipes contain [rosemary](ingredient)?
     - Show me dishes with [rosemary](ingredient).
-    - I have [rosemary](ingredient) at home, what can I cook?
-    - What can I make with [rosemary](ingredient)?
-    - Can you list the recipes with [rosemary](ingredient)?
-    - Recipes using [rosemary](ingredient), please.
     - In which recipes do I find [rosemary](ingredient)?
-    - What dishes include [rosemary](ingredient)?
-    - I'd like to cook something with [rosemary](ingredient).
-    - Find me recipes featuring [rosemary](ingredient).
-    - Which recipes contain [sage](ingredient)?
-    - Show me dishes with [sage](ingredient).
-    - I have [sage](ingredient) at home, what can I cook?
-    - What can I make with [sage](ingredient)?
-    - Can you list the recipes with [sage](ingredient)?
-    - Recipes using [sage](ingredient), please.
-    - In which recipes do I find [sage](ingredient)?
     - What dishes include [sage](ingredient)?
-    - I'd like to cook something with [sage](ingredient).
-    - Find me recipes featuring [sage](ingredient).
-    - Which recipes contain [basil](ingredient)?
-    - Show me dishes with [basil](ingredient).
-    - I have [basil](ingredient) at home, what can I cook?
-    - What can I make with [basil](ingredient)?
-    - Can you list the recipes with [basil](ingredient)?
-    - Recipes using [basil](ingredient), please.
-    - In which recipes do I find [basil](ingredient)?
-    - What dishes include [basil](ingredient)?
-    - I'd like to cook something with [basil](ingredient).
+    - I have [sage](ingredient) at home, what can I cook?
     - Find me recipes featuring [basil](ingredient).
-    - Which recipes contain [parsley](ingredient)?
+    - What can I make with [basil](ingredient)?
     - Show me dishes with [parsley](ingredient).
-    - I have [parsley](ingredient) at home, what can I cook?
-    - What can I make with [parsley](ingredient)?
     - Can you list the recipes with [parsley](ingredient)?
-    - Recipes using [parsley](ingredient), please.
-    - In which recipes do I find [parsley](ingredient)?
-    - What dishes include [parsley](ingredient)?
-    - I'd like to cook something with [parsley](ingredient).
-    - Find me recipes featuring [parsley](ingredient).
-    - Which recipes contain [cilantro](ingredient)?
-    - Show me dishes with [cilantro](ingredient).
-    - I have [cilantro](ingredient) at home, what can I cook?
-    - What can I make with [cilantro](ingredient)?
-    - Can you list the recipes with [cilantro](ingredient)?
     - Recipes using [cilantro](ingredient), please.
-    - In which recipes do I find [cilantro](ingredient)?
-    - What dishes include [cilantro](ingredient)?
-    - I'd like to cook something with [cilantro](ingredient).
-    - Find me recipes featuring [cilantro](ingredient).
-    - Which recipes contain [dill](ingredient)?
-    - Show me dishes with [dill](ingredient).
-    - I have [dill](ingredient) at home, what can I cook?
+    - Can you list the recipes with [cilantro](ingredient)?
     - What can I make with [dill](ingredient)?
-    - Can you list the recipes with [dill](ingredient)?
-    - Recipes using [dill](ingredient), please.
-    - In which recipes do I find [dill](ingredient)?
-    - What dishes include [dill](ingredient)?
-    - I'd like to cook something with [dill](ingredient).
-    - Find me recipes featuring [dill](ingredient).
-    - Which recipes contain [mint](ingredient)?
-    - Show me dishes with [mint](ingredient).
-    - I have [mint](ingredient) at home, what can I cook?
-    - What can I make with [mint](ingredient)?
-    - Can you list the recipes with [mint](ingredient)?
-    - Recipes using [mint](ingredient), please.
-    - In which recipes do I find [mint](ingredient)?
-    - What dishes include [mint](ingredient)?
-    - I'd like to cook something with [mint](ingredient).
+    - I have [dill](ingredient) at home, what can I cook?
     - Find me recipes featuring [mint](ingredient).
-    - Which recipes contain [bay leaves](ingredient)?
-    - Show me dishes with [bay leaves](ingredient).
-    - I have [bay leaves](ingredient) at home, what can I cook?
+    - What can I make with [mint](ingredient)?
     - What can I make with [bay leaves](ingredient)?
-    - Can you list the recipes with [bay leaves](ingredient)?
-    - Recipes using [bay leaves](ingredient), please.
-    - In which recipes do I find [bay leaves](ingredient)?
-    - What dishes include [bay leaves](ingredient)?
     - I'd like to cook something with [bay leaves](ingredient).
-    - Find me recipes featuring [bay leaves](ingredient).
-    - Which recipes contain [vanilla](ingredient)?
     - Show me dishes with [vanilla](ingredient).
-    - I have [vanilla](ingredient) at home, what can I cook?
-    - What can I make with [vanilla](ingredient)?
-    - Can you list the recipes with [vanilla](ingredient)?
-    - Recipes using [vanilla](ingredient), please.
-    - In which recipes do I find [vanilla](ingredient)?
     - What dishes include [vanilla](ingredient)?
-    - I'd like to cook something with [vanilla](ingredient).
-    - Find me recipes featuring [vanilla](ingredient).
-    - Which recipes contain [chocolate](ingredient)?
-    - Show me dishes with [chocolate](ingredient).
-    - I have [chocolate](ingredient) at home, what can I cook?
-    - What can I make with [chocolate](ingredient)?
-    - Can you list the recipes with [chocolate](ingredient)?
-    - Recipes using [chocolate](ingredient), please.
-    - In which recipes do I find [chocolate](ingredient)?
     - What dishes include [chocolate](ingredient)?
-    - I'd like to cook something with [chocolate](ingredient).
-    - Find me recipes featuring [chocolate](ingredient).
+    - What can I make with [chocolate](ingredient)?
     - Which recipes contain [cocoa powder](ingredient)?
-    - Show me dishes with [cocoa powder](ingredient).
-    - I have [cocoa powder](ingredient) at home, what can I cook?
-    - What can I make with [cocoa powder](ingredient)?
     - Can you list the recipes with [cocoa powder](ingredient)?
-    - Recipes using [cocoa powder](ingredient), please.
-    - In which recipes do I find [cocoa powder](ingredient)?
-    - What dishes include [cocoa powder](ingredient)?
-    - I'd like to cook something with [cocoa powder](ingredient).
-    - Find me recipes featuring [cocoa powder](ingredient).
-    - Which recipes contain [almonds](ingredient)?
-    - Show me dishes with [almonds](ingredient).
-    - I have [almonds](ingredient) at home, what can I cook?
-    - What can I make with [almonds](ingredient)?
-    - Can you list the recipes with [almonds](ingredient)?
-    - Recipes using [almonds](ingredient), please.
-    - In which recipes do I find [almonds](ingredient)?
-    - What dishes include [almonds](ingredient)?
-    - I'd like to cook something with [almonds](ingredient).
     - Find me recipes featuring [almonds](ingredient).
-    - Which recipes contain [walnuts](ingredient)?
-    - Show me dishes with [walnuts](ingredient).
+    - What can I make with [almonds](ingredient)?
     - I have [walnuts](ingredient) at home, what can I cook?
-    - What can I make with [walnuts](ingredient)?
-    - Can you list the recipes with [walnuts](ingredient)?
-    - Recipes using [walnuts](ingredient), please.
-    - In which recipes do I find [walnuts](ingredient)?
     - What dishes include [walnuts](ingredient)?
-    - I'd like to cook something with [walnuts](ingredient).
-    - Find me recipes featuring [walnuts](ingredient).
     - Which recipes contain [pecans](ingredient)?
     - Show me dishes with [pecans](ingredient).
-    - I have [pecans](ingredient) at home, what can I cook?
-    - What can I make with [pecans](ingredient)?
-    - Can you list the recipes with [pecans](ingredient)?
-    - Recipes using [pecans](ingredient), please.
-    - In which recipes do I find [pecans](ingredient)?
-    - What dishes include [pecans](ingredient)?
-    - I'd like to cook something with [pecans](ingredient).
-    - Find me recipes featuring [pecans](ingredient).
-    - Which recipes contain [peanuts](ingredient)?
-    - Show me dishes with [peanuts](ingredient).
-    - I have [peanuts](ingredient) at home, what can I cook?
-    - What can I make with [peanuts](ingredient)?
-    - Can you list the recipes with [peanuts](ingredient)?
     - Recipes using [peanuts](ingredient), please.
-    - In which recipes do I find [peanuts](ingredient)?
-    - What dishes include [peanuts](ingredient)?
-    - I'd like to cook something with [peanuts](ingredient).
-    - Find me recipes featuring [peanuts](ingredient).
+    - What can I make with [peanuts](ingredient)?
     - Which recipes contain [cashews](ingredient)?
-    - Show me dishes with [cashews](ingredient).
-    - I have [cashews](ingredient) at home, what can I cook?
     - What can I make with [cashews](ingredient)?
-    - Can you list the recipes with [cashews](ingredient)?
-    - Recipes using [cashews](ingredient), please.
-    - In which recipes do I find [cashews](ingredient)?
-    - What dishes include [cashews](ingredient)?
-    - I'd like to cook something with [cashews](ingredient).
-    - Find me recipes featuring [cashews](ingredient).
-    - Which recipes contain [pistachios](ingredient)?
-    - Show me dishes with [pistachios](ingredient).
-    - I have [pistachios](ingredient) at home, what can I cook?
     - What can I make with [pistachios](ingredient)?
-    - Can you list the recipes with [pistachios](ingredient)?
-    - Recipes using [pistachios](ingredient), please.
-    - In which recipes do I find [pistachios](ingredient)?
-    - What dishes include [pistachios](ingredient)?
-    - I'd like to cook something with [pistachios](ingredient).
-    - Find me recipes featuring [pistachios](ingredient).
-    - Which recipes contain [raisins](ingredient)?
-    - Show me dishes with [raisins](ingredient).
-    - I have [raisins](ingredient) at home, what can I cook?
-    - What can I make with [raisins](ingredient)?
-    - Can you list the recipes with [raisins](ingredient)?
+    - Which recipes contain [pistachios](ingredient)?
     - Recipes using [raisins](ingredient), please.
-    - In which recipes do I find [raisins](ingredient)?
-    - What dishes include [raisins](ingredient)?
-    - I'd like to cook something with [raisins](ingredient).
-    - Find me recipes featuring [raisins](ingredient).
+    - I have [raisins](ingredient) at home, what can I cook?
     - Which recipes contain [dates](ingredient)?
-    - Show me dishes with [dates](ingredient).
-    - I have [dates](ingredient) at home, what can I cook?
-    - What can I make with [dates](ingredient)?
-    - Can you list the recipes with [dates](ingredient)?
-    - Recipes using [dates](ingredient), please.
-    - In which recipes do I find [dates](ingredient)?
     - What dishes include [dates](ingredient)?
-    - I'd like to cook something with [dates](ingredient).
-    - Find me recipes featuring [dates](ingredient).
+    - Which recipes contain [chicken](ingredient) and [mushrooms](ingredient)?
+    - Find recipes with [salmon](ingredient) and [spinach](ingredient).
+    - What can I cook with [tomatoes](ingredient), [garlic](ingredient) and [onions](ingredient)?
+    - Show me dishes with [rice](ingredient) and [broccoli](ingredient).
+    - Which recipes use [potatoes](ingredient) and [cheese](ingredient)?
+    - I have [beef](ingredient) and [bell peppers](ingredient), what can I make?
+    - Can you find recipes using [chicken](ingredient), [carrots](ingredient) and [potatoes](ingredient)?
+    - Do you have any dishes with [shrimp](ingredient) and [garlic](ingredient)?
+    - [chicken](ingredient) and [rice](ingredient)
+    - [beef](ingredient) or [pork](ingredient)
+    - and with [salmon](ingredient)?
+    - what about [tofu](ingredient)?
+    - Something with [duck](ingredient)
+    - I have [eggs](ingredient) and [flour](ingredient)
+    - Recipes without [nuts](ingredient)
+    - recipes without [garlic](ingredient)
+    - [chicken](ingredient) without [cream](ingredient)
+    - Something with [pasta](ingredient) but no [cheese](ingredient)
+    - I don't like [mushrooms](ingredient)
+    - I'm allergic to [peanuts](ingredient)
+    - [chicken](ingredient) recipes
+    - [potato](ingredient) recipes
+    - a [chicken](ingredient) recipe under 30 minutes
+    - quick recipes with [shrimp](ingredient)
+    - What can I cook with [lobster](ingredient)?
+    - recipes with [mango](ingredient)
+    - dishes with [venison](ingredient)
 
 - intent: provide_recipe_recommendation
   examples: |
@@ -1705,6 +804,15 @@ nlu:
     - Give me a recipe recommendation
     - What recipe would you suggest?
     - Can you recommend me something to eat?
+    - Recommend a [dinner](form_course) under [30](form_minutes) minutes
+    - Suggest a [lunch](form_course) in [20](form_minutes) minutes
+    - Can you recommend a [vegan](form_diet) [dessert](form_course)?
+    - Suggest a quick [vegetarian](form_diet) [lunch](form_course)
+    - Recommend me a [breakfast](form_course)
+    - Suggest me a [gluten-free](form_diet) recipe
+    - I want a [snack](form_course) suggestion
+    - Recommend something [keto](form_diet) for [dinner](form_course)
+    - What do you suggest for [lunch](form_course)?
 
 - intent: provide_course
   examples: |
@@ -1740,6 +848,22 @@ nlu:
     - [Dessert](form_course) please
     - [Dinner](form_course) please
     - [Drink](form_course) please
+    - [breakfast](form_course) recipes
+    - [brunch](form_course) recipes
+    - [dessert](form_course) recipes
+    - [dinner](form_course) recipes
+    - [drink](form_course) recipes
+    - [lunch](form_course) recipes
+    - [side](form_course) recipes
+    - [snack](form_course) recipes
+    - [starter](form_course) recipes
+    - a quick [dinner](form_course)
+    - low calorie [dinner](form_course)
+    - any course
+    - any course is fine
+    - something sweet
+    - main course
+    - appetizer
 
 - intent: provide_diet
   examples: |
@@ -1782,6 +906,27 @@ nlu:
     - [vegetarian](form_diet) and [nut-free](form_diet)
     - [paleo](form_diet) and [egg-free](form_diet)
     - [gluten-free](form_diet) and [nut-free](form_diet)
+    - [dairy-free](form_diet) recipes
+    - [egg-free](form_diet) recipes
+    - [gluten-free](form_diet) recipes
+    - [high-protein](form_diet) recipes
+    - [keto](form_diet) recipes
+    - [low-carb](form_diet) recipes
+    - [nut-free](form_diet) recipes
+    - [paleo](form_diet) recipes
+    - [pescatarian](form_diet) recipes
+    - [vegan](form_diet) recipes
+    - [vegetarian](form_diet) recipes
+    - I'm [vegan](form_diet)
+    - I'm [vegetarian](form_diet)
+    - I'm [pescatarian](form_diet)
+    - [gluten free](form_diet) and [nut free](form_diet)
+    - [dairy free](form_diet)
+    - show me [vegan](form_diet) dishes
+    - [gluten free](form_diet) recipes
+    - [low carb](form_diet)
+    - no diet
+    - any diet
     - [vegan](form_diet) [keto](form_diet)
     - [vegetarian](form_diet) [high-protein](form_diet)
 
@@ -1843,6 +988,19 @@ nlu:
     - Less than [40](form_minutes) minutes
     - Under [25](form_minutes) minutes
     - Yes, up to [30](form_minutes) minutes
+    - something under [20](form_minutes) minutes
+    - recipes in [15](form_minutes) minutes
+    - half an hour
+    - an hour
+    - one hour
+    - 1 hour
+    - 2 hours
+    - an hour and a half
+    - about half an hour
+    - at most an hour
+    - no time limit
+    - any time
+    - something quick
 
 - intent: provide_nutrition_recommendation
   examples: |
@@ -1858,6 +1016,14 @@ nlu:
     - Show me recipes with lots of protein and few calories
     - What are the top recipes by nutrition?
     - Which recipes have the most protein for the fewest calories?
+    - I want recipes with [500](form_calories) calories
+    - Find recipes with up to [600](form_calories) calories
+    - Recommend recipes under [450](form_calories) calories
+    - Show me recipes with a maximum of [500](form_calories) calories
+    - I want high-protein recipes with less than [400](form_calories) calories
+    - healthy recipes
+    - low calorie recipes
+    - something light and healthy
 
 - intent: provide_calories
   examples: |
@@ -1967,6 +1133,22 @@ nlu:
     - Can you provide the recipe count for a cuisine?
     - Please count the recipes of a given cuisine
     - How many recipes are in your database for a specific cuisine?
+    - How many [Italian](form_cuisine) recipes do you have?
+    - How many [Swiss](form_cuisine) recipes do you have?
+    - How many [polish](form_cuisine) recipes do you have?
+    - How many [georgian](form_cuisine) recipes do you have?
+    - How many [Albanian](form_cuisine) dishes are there?
+    - How many [French](form_cuisine) dishes are there?
+    - How many [korean](form_cuisine) dishes are there?
+    - How many [Japanese](form_cuisine) dishes are there?
+    - Count the [Colombian](form_cuisine) recipes
+    - Count the [Thai](form_cuisine) recipes
+    - Count the [Korean](form_cuisine) recipes
+    - Count the [american](form_cuisine) recipes
+    - What's the number of [Cambodian](form_cuisine) recipes?
+    - What's the number of [polish](form_cuisine) recipes?
+    - What's the number of [spanish](form_cuisine) recipes?
+    - What's the number of [american](form_cuisine) recipes?
 
 - intent: provide_cuisine
   examples: |

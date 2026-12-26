@@ -1,0 +1,8 @@
+{
+  "rule_only_slots": [],
+  "rule_only_loops": [
+    "recipe_count_form",
+    "nutrition_form",
+    "recipe_recommendation_form"
+  ]
+}

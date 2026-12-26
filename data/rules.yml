@@ -17,11 +17,15 @@ rules:
   - action: utter_start
 
 - rule: Respond to mood question
+  condition:
+  - active_loop: null
   steps:
     - intent: ask_mood
     - action: utter_ask_mood
 
 - rule: Respond to reason question
+  condition:
+  - active_loop: null
   steps:
     - intent: ask_reason
     - action: utter_ask_reason
@@ -483,3 +487,175 @@ rules:
   steps:
     - intent: ask_recipes
     - action: action_show_some_recipes
+
+
+- rule: Handle provide_course outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_course
+    - action: action_provide_recipe_recommendation
+
+- rule: Handle provide_diet outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_diet
+    - action: action_provide_recipe_recommendation
+
+- rule: Handle provide_minutes outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_minutes
+    - action: action_provide_recipe_recommendation
+
+- rule: Handle provide_calories outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_calories
+    - action: action_provide_nutrition_recommendation
+
+- rule: Handle provide_protein outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_protein
+    - action: action_provide_nutrition_recommendation
+
+- rule: Handle provide_cuisine outside a form
+  condition:
+    - active_loop: null
+  steps:
+    - intent: provide_cuisine
+    - action: action_recipes_by_cuisine
+
+- rule: Affirm outside a form
+  condition:
+  - active_loop: null
+  steps:
+  - intent: affirm
+  - action: utter_affirm
+
+- rule: Deny outside a form
+  condition:
+  - active_loop: null
+  steps:
+  - intent: deny
+  - action: utter_deny
+
+- rule: Stop outside a form
+  condition:
+  - active_loop: null
+  steps:
+  - intent: stop
+  - action: utter_deny
+
+- rule: Interrupt recipe_recommendation_form with ask_recipes
+  condition:
+  - active_loop: recipe_recommendation_form
+  steps:
+  - intent: ask_recipes
+  - action: action_resume_form_recipe_recommendation
+  - action: recipe_recommendation_form
+  - active_loop: recipe_recommendation_form
+
+- rule: Interrupt recipe_recommendation_form with out_of_scope
+  condition:
+  - active_loop: recipe_recommendation_form
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+  - action: recipe_recommendation_form
+  - active_loop: recipe_recommendation_form
+
+- rule: Interrupt recipe_recommendation_form with ask_reason
+  condition:
+  - active_loop: recipe_recommendation_form
+  steps:
+  - intent: ask_reason
+  - action: utter_ask_reason
+  - action: recipe_recommendation_form
+  - active_loop: recipe_recommendation_form
+
+- rule: Interrupt recipe_recommendation_form with ask_mood
+  condition:
+  - active_loop: recipe_recommendation_form
+  steps:
+  - intent: ask_mood
+  - action: utter_ask_mood
+  - action: recipe_recommendation_form
+  - active_loop: recipe_recommendation_form
+
+- rule: Interrupt nutrition_form with ask_recipes
+  condition:
+  - active_loop: nutrition_form
+  steps:
+  - intent: ask_recipes
+  - action: action_resume_form_nutrition
+  - action: nutrition_form
+  - active_loop: nutrition_form
+
+- rule: Interrupt nutrition_form with out_of_scope
+  condition:
+  - active_loop: nutrition_form
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+  - action: nutrition_form
+  - active_loop: nutrition_form
+
+- rule: Interrupt nutrition_form with ask_reason
+  condition:
+  - active_loop: nutrition_form
+  steps:
+  - intent: ask_reason
+  - action: utter_ask_reason
+  - action: nutrition_form
+  - active_loop: nutrition_form
+
+- rule: Interrupt nutrition_form with ask_mood
+  condition:
+  - active_loop: nutrition_form
+  steps:
+  - intent: ask_mood
+  - action: utter_ask_mood
+  - action: nutrition_form
+  - active_loop: nutrition_form
+
+- rule: Interrupt recipe_count_form with ask_recipes
+  condition:
+  - active_loop: recipe_count_form
+  steps:
+  - intent: ask_recipes
+  - action: action_resume_form_recipe_count
+  - action: recipe_count_form
+  - active_loop: recipe_count_form
+
+- rule: Interrupt recipe_count_form with out_of_scope
+  condition:
+  - active_loop: recipe_count_form
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+  - action: recipe_count_form
+  - active_loop: recipe_count_form
+
+- rule: Interrupt recipe_count_form with ask_reason
+  condition:
+  - active_loop: recipe_count_form
+  steps:
+  - intent: ask_reason
+  - action: utter_ask_reason
+  - action: recipe_count_form
+  - active_loop: recipe_count_form
+
+- rule: Interrupt recipe_count_form with ask_mood
+  condition:
+  - active_loop: recipe_count_form
+  steps:
+  - intent: ask_mood
+  - action: utter_ask_mood
+  - action: recipe_count_form
+  - active_loop: recipe_count_form
